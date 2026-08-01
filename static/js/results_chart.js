@@ -48,6 +48,28 @@
   function metricOf(key) { return D.metrics[key]; }
   function dimOf(key) { return D.dimensions.find(d => d.key === key); }
 
+  // Combined views: one pill / card rendering several sub-metric charts stacked.
+  const COMBINED = {
+    c3: {
+      code: 'C3', name: '3D Object Alignment',
+      desc: 'Whether controlled traffic participants are realized as recognizable 3D objects aligned with the specified conditions: C3.1 treats the 3D control boxes as ground truth and reports detection mAP, while C3.2 measures how closely realized objects follow the specified geometry, motion, and attributes.',
+      parts: ['c3_1', 'c3_2']
+    }
+  };
+  const PART_TO_COMBINED = {};
+  Object.keys(COMBINED).forEach(k => COMBINED[k].parts.forEach(p => { PART_TO_COMBINED[p] = k; }));
+
+  function viewOf(key) { return COMBINED[key] || D.metrics[key]; }
+  function partsOf(key) { return COMBINED[key] ? COMBINED[key].parts : [key]; }
+  function pillKeysFor(dim) {
+    const keys = [];
+    dim.metrics.forEach(k => {
+      const key = PART_TO_COMBINED[k] || k;
+      if (!keys.includes(key)) keys.push(key);
+    });
+    return keys;
+  }
+
   // ---------------- controls ----------------
 
   function buildTabs() {
@@ -60,7 +82,8 @@
       b.textContent = dim.name;
       b.onclick = () => {
         state.dim = dim.key;
-        if (!dimOf(dim.key).metrics.includes(state.metric)) state.metric = dim.metrics[0];
+        const pills = pillKeysFor(dimOf(dim.key));
+        if (!pills.includes(state.metric)) state.metric = pills[0];
         renderAll();
       };
       host.appendChild(b);
@@ -70,8 +93,8 @@
   function buildMetricPills() {
     const host = document.getElementById('re-metrics');
     host.innerHTML = '';
-    dimOf(state.dim).metrics.forEach(key => {
-      const m = metricOf(key);
+    pillKeysFor(dimOf(state.dim)).forEach(key => {
+      const m = viewOf(key);
       const b = document.createElement('button');
       b.className = 're-pill' + (key === state.metric ? ' is-active' : '');
       b.innerHTML = '<b>' + m.code + '</b>&nbsp;' + m.name;
@@ -108,10 +131,25 @@
   }
 
   function renderChart() {
-    const m = metricOf(state.metric);
+    const host = document.getElementById('re-chart');
+    host.innerHTML = '';
+    const parts = partsOf(state.metric);
+    parts.forEach(pk => {
+      const pm = metricOf(pk);
+      if (parts.length > 1) {
+        const h = document.createElement('div');
+        h.className = 're-sub-title';
+        h.innerHTML = '<b>' + pm.code + '</b>&nbsp; ' + pm.name;
+        host.appendChild(h);
+      }
+      renderOneChart(pm, host);
+    });
+    renderLegend(metricOf(parts[0]));
+  }
+
+  function renderOneChart(m, container) {
     const host = document.getElementById('re-chart');
     const tooltip = document.getElementById('re-tooltip');
-    host.innerHTML = '';
 
     const nSeries = m.series.length;
     const seriesVals = m.series.map(s => s.values[state.split]);
@@ -232,12 +270,13 @@
       });
     });
 
-    host.appendChild(svg);
+    container.appendChild(svg);
+  }
 
-    // legend
+  function renderLegend(m) {
     const legend = document.getElementById('re-legend');
     legend.innerHTML = '';
-    if (nSeries > 1) {
+    if (m.series.length > 1) {
       m.series.forEach((s, si) => {
         legend.insertAdjacentHTML('beforeend',
           '<span class="re-key"><span class="re-swatch" style="background:' + SERIES_COLORS[si] + '"></span>' +
@@ -248,7 +287,7 @@
         '<span class="re-key"><span class="re-swatch" style="background:' + SERIES_COLORS[0] + '"></span>' +
         m.series[0].label + '</span>');
     }
-    if (ref) {
+    if (m.reference) {
       legend.insertAdjacentHTML('beforeend',
         '<span class="re-key"><span class="re-ibar"></span>Normal driving scenes (reference)</span>');
     }
@@ -257,22 +296,29 @@
   // ---------------- table view ----------------
 
   function renderTable() {
-    const m = metricOf(state.metric);
     const host = document.getElementById('re-table');
-    const ref = m.reference;
-    let html = '<table class="table is-striped is-fullwidth is-narrow"><thead><tr><th>Model</th>';
-    m.series.forEach(s => { html += '<th class="has-text-right">' + s.label + '</th>'; });
-    if (ref) html += '<th class="has-text-right">Normal scenes</th>';
-    html += '</tr></thead><tbody>';
-    D.models.forEach((model, i) => {
-      html += '<tr><td>' + model + '</td>';
-      m.series.forEach(s => {
-        html += '<td class="has-text-right">' + fmt(s.values[state.split][i]) + '</td>';
+    const parts = partsOf(state.metric);
+    let html = '';
+    parts.forEach(pk => {
+      const m = metricOf(pk);
+      const ref = m.reference;
+      if (parts.length > 1) {
+        html += '<div class="re-sub-title"><b>' + m.code + '</b>&nbsp; ' + m.name + '</div>';
+      }
+      html += '<table class="table is-striped is-fullwidth is-narrow"><thead><tr><th>Model</th>';
+      m.series.forEach(s => { html += '<th class="has-text-right">' + s.label + '</th>'; });
+      if (ref) html += '<th class="has-text-right">Normal scenes</th>';
+      html += '</tr></thead><tbody>';
+      D.models.forEach((model, i) => {
+        html += '<tr><td>' + model + '</td>';
+        m.series.forEach(s => {
+          html += '<td class="has-text-right">' + fmt(s.values[state.split][i]) + '</td>';
+        });
+        if (ref) html += '<td class="has-text-right">' + fmt(ref[i]) + '</td>';
+        html += '</tr>';
       });
-      if (ref) html += '<td class="has-text-right">' + fmt(ref[i]) + '</td>';
-      html += '</tr>';
+      html += '</tbody></table>';
     });
-    html += '</tbody></table>';
     host.innerHTML = html;
   }
 
@@ -301,10 +347,7 @@
     c2: { items: [
       { img: IMG + 'case_2d_good.png', good: true,  label: 'Controlled vehicle realized at the specified 2D location' },
       { img: IMG + 'case_2d_bad.png',  good: false, label: '2D alignment failure: the vehicle drifts from the specified location' } ] },
-    c3_1: { title: 'C3 3D Object Alignment', items: [
-      { img: IMG + 'case_3d_good.png', good: true,  label: '3D detections from the generated video match the control boxes' },
-      { img: IMG + 'case_3d_bad.png',  good: false, label: '3D alignment failure: the realized object deviates from the specified geometry' } ] },
-    c3_2: { title: 'C3 3D Object Alignment', items: [
+    c3: { items: [
       { img: IMG + 'case_3d_good.png', good: true,  label: '3D detections from the generated video match the control boxes' },
       { img: IMG + 'case_3d_bad.png',  good: false, label: '3D alignment failure: the realized object deviates from the specified geometry' } ] },
     c4: { items: [
@@ -331,7 +374,7 @@
     const ex = EXAMPLES[state.metric];
     if (!ex) { box.style.display = 'none'; return; }
     box.style.display = '';
-    const m = metricOf(state.metric);
+    const m = viewOf(state.metric);
     document.getElementById('re-examples-title').textContent =
       'Qualitative examples — ' + (ex.title || (m.code + ' ' + m.name));
     let html = '';
@@ -351,7 +394,7 @@
   // ---------------- glue ----------------
 
   function renderAll() {
-    const m = metricOf(state.metric);
+    const m = viewOf(state.metric);
     const dim = dimOf(state.dim);
 
     buildTabs();
@@ -379,11 +422,14 @@
   document.addEventListener('DOMContentLoaded', function () {
     if (typeof WORLDCORNER_DATA === 'undefined') return;
     D = WORLDCORNER_DATA;
-    // deep link: #m:<metric key>, e.g. index.html#m:c3_2
+    // deep link: #m:<metric key>, e.g. index.html#m:c3 (part keys like c3_1 map to their combined view)
     const h = (location.hash || '').match(/m:([a-z0-9_]+)/);
-    if (h && D.metrics[h[1]]) {
-      state.metric = h[1];
-      state.dim = D.dimensions.find(d => d.metrics.includes(h[1])).key;
+    if (h) {
+      const key = PART_TO_COMBINED[h[1]] || h[1];
+      if (viewOf(key)) {
+        state.metric = key;
+        state.dim = D.dimensions.find(d => d.metrics.includes(partsOf(key)[0])).key;
+      }
     }
     const tbtn = document.getElementById('re-table-btn');
     tbtn.onclick = () => { state.table = !state.table; renderAll(); };
