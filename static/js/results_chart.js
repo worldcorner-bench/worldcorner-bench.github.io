@@ -287,11 +287,13 @@
       { img: IMG + 'case_g2_good.png', good: true,  label: 'The same identifiable vehicle persists across key moments' },
       { img: IMG + 'case_g2_bad.png',  good: false, label: 'The vehicle identity switches across frames' } ] },
     g3: { items: [
-      { img: IMG + 'case_g3_good.png', good: true,  label: 'Depth structure stays stable over consecutive frames' },
-      { img: IMG + 'case_g3_bad.png',  good: false, label: 'Scene geometry drifts across consecutive frames' } ] },
+      { img: IMG + 'case_g3_good.png', good: true,  label: 'Low depth discrepancy: stable depth structure across the key frames' },
+      { img: IMG + 'case_g3_bad.png',  good: false, label: 'High depth discrepancy: scene geometry drifts across the key frames' } ],
+      note: 'Estimated depth maps of one camera view at three key frames.' },
     g4: { items: [
-      { img: IMG + 'case_g4_good.png', good: true,  label: 'Per-frame semantics remain stable over time' },
-      { img: IMG + 'case_g4_bad.png',  good: false, label: 'Semantic structures flicker and mutate across frames' } ] },
+      { img: IMG + 'case_g4_good.png', good: true,  label: 'High semantic consistency: stable segmentation across the key frames' },
+      { img: IMG + 'case_g4_bad.png',  good: false, label: 'Low semantic consistency: semantic structures flicker and mutate' } ],
+      note: 'Segmentation masks of one camera view at three key frames.' },
     c1: { items: [
       { img: IMG + 'case_c1_good.png', good: true,  label: 'Predicted BEV map matches the conditioned road layout' },
       { img: IMG + 'case_c1_bad.png',  good: false, label: 'Predicted BEV map deviates from the conditioned layout' } ],
@@ -299,10 +301,10 @@
     c2: { items: [
       { img: IMG + 'case_2d_good.png', good: true,  label: 'Controlled vehicle realized at the specified 2D location' },
       { img: IMG + 'case_2d_bad.png',  good: false, label: '2D alignment failure: the vehicle drifts from the specified location' } ] },
-    c3_1: { items: [
+    c3_1: { title: 'C3 3D Object Alignment', items: [
       { img: IMG + 'case_3d_good.png', good: true,  label: '3D detections from the generated video match the control boxes' },
       { img: IMG + 'case_3d_bad.png',  good: false, label: '3D alignment failure: the realized object deviates from the specified geometry' } ] },
-    c3_2: { items: [
+    c3_2: { title: 'C3 3D Object Alignment', items: [
       { img: IMG + 'case_3d_good.png', good: true,  label: '3D detections from the generated video match the control boxes' },
       { img: IMG + 'case_3d_bad.png',  good: false, label: '3D alignment failure: the realized object deviates from the specified geometry' } ] },
     c4: { items: [
@@ -331,7 +333,7 @@
     box.style.display = '';
     const m = metricOf(state.metric);
     document.getElementById('re-examples-title').textContent =
-      'Qualitative examples — ' + m.code + ' ' + m.name;
+      'Qualitative examples — ' + (ex.title || (m.code + ' ' + m.name));
     let html = '';
     ex.items.forEach(it => {
       html += '<div class="re-case-row">' +
