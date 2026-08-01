@@ -276,6 +276,76 @@
     host.innerHTML = html;
   }
 
+  // ---------------- qualitative examples ----------------
+  // Per-metric representative cases; c3_1/c3_2 share the 3D-alignment pair.
+  const IMG = 'static/images/';
+  const EXAMPLES = {
+    g1: { items: [
+      { img: IMG + 'case_g1_good.png', good: true,  label: 'The key vehicle is rendered completely and sharply' },
+      { img: IMG + 'case_g1_bad.png',  good: false, label: 'The key vehicle is rendered with low quality' } ] },
+    g2: { items: [
+      { img: IMG + 'case_g2_good.png', good: true,  label: 'The same identifiable vehicle persists across key moments' },
+      { img: IMG + 'case_g2_bad.png',  good: false, label: 'The vehicle identity switches across frames' } ] },
+    g3: { items: [
+      { img: IMG + 'case_g3_good.png', good: true,  label: 'Depth structure stays stable over consecutive frames' },
+      { img: IMG + 'case_g3_bad.png',  good: false, label: 'Scene geometry drifts across consecutive frames' } ] },
+    g4: { items: [
+      { img: IMG + 'case_g4_good.png', good: true,  label: 'Per-frame semantics remain stable over time' },
+      { img: IMG + 'case_g4_bad.png',  good: false, label: 'Semantic structures flicker and mutate across frames' } ] },
+    c1: { items: [
+      { img: IMG + 'case_c1_good.png', good: true,  label: 'Predicted BEV map matches the conditioned road layout' },
+      { img: IMG + 'case_c1_bad.png',  good: false, label: 'Predicted BEV map deviates from the conditioned layout' } ],
+      note: 'Each example &mdash; top: map condition &middot; bottom: BEV map predicted from the generated video.' },
+    c2: { items: [
+      { img: IMG + 'case_2d_good.png', good: true,  label: 'Controlled vehicle realized at the specified 2D location' },
+      { img: IMG + 'case_2d_bad.png',  good: false, label: '2D alignment failure: the vehicle drifts from the specified location' } ] },
+    c3_1: { items: [
+      { img: IMG + 'case_3d_good.png', good: true,  label: '3D detections from the generated video match the control boxes' },
+      { img: IMG + 'case_3d_bad.png',  good: false, label: '3D alignment failure: the realized object deviates from the specified geometry' } ] },
+    c3_2: { items: [
+      { img: IMG + 'case_3d_good.png', good: true,  label: '3D detections from the generated video match the control boxes' },
+      { img: IMG + 'case_3d_bad.png',  good: false, label: '3D alignment failure: the realized object deviates from the specified geometry' } ] },
+    c4: { items: [
+      { img: IMG + 'case_c4_good.png', good: true,  label: 'No spurious vehicles beyond the control condition' },
+      { img: IMG + 'case_c4_bad.png',  good: false, label: 'Hallucinated vehicles appear in the generated scene' } ] },
+    e1: { items: [
+      { img: IMG + 'case_e1_good.png', good: true,  label: 'Event progression realized: the critical vehicle persists' },
+      { img: IMG + 'case_e1_bad.png',  good: false, label: 'Critical vehicle lost during the event' } ] },
+    e2: { items: [
+      { img: IMG + 'case_e2_good.png', good: true,  label: 'Reproduced contact type matches the specified event' },
+      { img: IMG + 'case_e2_bad.png',  good: false, label: 'The generated video realizes a different contact type' } ] },
+    e3: { items: [
+      { img: IMG + 'case_e3_good.png', good: true,  label: 'Event severity follows the specified condition' },
+      { img: IMG + 'case_e3_bad.png',  good: false, label: 'Severity deviates markedly from the specified interaction' } ] },
+    u1: { items: [
+      { img: IMG + 'ads_case_good.png', good: true,  label: 'The adversarial vehicle is recognized and avoided' },
+      { img: IMG + 'ads_case_bad.png',  good: false, label: 'The adversarial vehicle is not recognized' } ],
+      note: 'Blue: ego vehicle &middot; Purple: adversarial vehicle &middot; Green: original trajectory &middot; Red: ADS-planned trajectory.' }
+  };
+
+  function renderExamples() {
+    const box = document.getElementById('re-examples');
+    if (!box) return;
+    const ex = EXAMPLES[state.metric];
+    if (!ex) { box.style.display = 'none'; return; }
+    box.style.display = '';
+    const m = metricOf(state.metric);
+    document.getElementById('re-examples-title').textContent =
+      'Qualitative examples — ' + m.code + ' ' + m.name;
+    let html = '';
+    ex.items.forEach(it => {
+      html += '<div class="re-case-row">' +
+        '<img src="' + it.img + '" alt="' + it.label + '" loading="lazy">' +
+        '<div class="case-label ' + (it.good ? 'good-label' : 'bad-label') + '">' +
+        '<i class="fas ' + (it.good ? 'fa-check-circle' : 'fa-times-circle') + '"></i> ' +
+        it.label + '</div></div>';
+    });
+    if (ex.note) {
+      html += '<p class="figure-caption has-text-centered" style="margin: 0.6rem auto 0;">' + ex.note + '</p>';
+    }
+    document.getElementById('re-examples-body').innerHTML = html;
+  }
+
   // ---------------- glue ----------------
 
   function renderAll() {
@@ -300,10 +370,8 @@
       ? '<i class="fas fa-chart-bar"></i>&nbsp; Chart'
       : '<i class="fas fa-table"></i>&nbsp; Data table';
 
-    // per-dimension findings & qualitative examples
-    document.querySelectorAll('[data-dim-block]').forEach(node => {
-      node.style.display = node.getAttribute('data-dim-block') === state.dim ? '' : 'none';
-    });
+    // qualitative examples follow the selected metric
+    renderExamples();
   }
 
   document.addEventListener('DOMContentLoaded', function () {

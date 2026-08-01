@@ -577,81 +577,11 @@
             </p>
           </div>
 
-          <!-- Per-dimension qualitative examples (toggled with the tabs above; collapsed by default) -->
-          <div data-dim-block="G">
-            <details class="re-collapse">
-              <summary><i class="fas fa-images"></i> Qualitative examples &mdash; subject fidelity of the key vehicle <i class="fas fa-chevron-down chev"></i></summary>
-              <div class="re-collapse-body">
-                <div class="re-case-row">
-                  <img src="static/images/case_g1_good.png" alt="High subject fidelity example">
-                  <div class="case-label good-label"><i class="fas fa-check-circle"></i> Key vehicle rendered completely and sharply</div>
-                </div>
-                <div class="re-case-row">
-                  <img src="static/images/case_g1_bad.png" alt="Low subject fidelity example">
-                  <div class="case-label bad-label"><i class="fas fa-times-circle"></i> Key vehicle rendered with low quality</div>
-                </div>
-              </div>
-            </details>
-          </div>
-
-          <div data-dim-block="C" style="display: none;">
-            <details class="re-collapse">
-              <summary><i class="fas fa-images"></i> Qualitative examples &mdash; object alignment against the control boxes <i class="fas fa-chevron-down chev"></i></summary>
-              <div class="re-collapse-body">
-                <div class="re-case-row">
-                  <img src="static/images/case_2d_good.png" alt="Good 2D object alignment case">
-                  <div class="case-label good-label"><i class="fas fa-check-circle"></i> Controlled vehicle realized at the specified 2D location</div>
-                </div>
-                <div class="re-case-row">
-                  <img src="static/images/case_2d_bad.png" alt="Bad 2D object alignment case">
-                  <div class="case-label bad-label"><i class="fas fa-times-circle"></i> 2D alignment failure: the vehicle drifts from the specified location</div>
-                </div>
-                <div class="re-case-row">
-                  <img src="static/images/case_3d_good.png" alt="Good 3D object alignment case">
-                  <div class="case-label good-label"><i class="fas fa-check-circle"></i> 3D detections from the generated video match the control boxes</div>
-                </div>
-                <div class="re-case-row">
-                  <img src="static/images/case_3d_bad.png" alt="Bad 3D object alignment case">
-                  <div class="case-label bad-label"><i class="fas fa-times-circle"></i> 3D alignment failure: the realized object deviates from the specified geometry</div>
-                </div>
-              </div>
-            </details>
-          </div>
-
-          <div data-dim-block="E" style="display: none;">
-            <details class="re-collapse">
-              <summary><i class="fas fa-images"></i> Qualitative examples &mdash; realization of the intended event <i class="fas fa-chevron-down chev"></i></summary>
-              <div class="re-collapse-body">
-                <div class="re-case-row">
-                  <img src="static/images/case_e1_good.png" alt="Event progression correctly realized">
-                  <div class="case-label good-label"><i class="fas fa-check-circle"></i> Event progression realized</div>
-                </div>
-                <div class="re-case-row">
-                  <img src="static/images/case_e1_bad.png" alt="Event progression failed">
-                  <div class="case-label bad-label"><i class="fas fa-times-circle"></i> Critical vehicle lost during the event</div>
-                </div>
-              </div>
-            </details>
-          </div>
-
-          <div data-dim-block="U" style="display: none;">
-            <details class="re-collapse">
-              <summary><i class="fas fa-images"></i> Qualitative examples &mdash; ADS response to the generated scene <i class="fas fa-chevron-down chev"></i></summary>
-              <div class="re-collapse-body">
-                <div class="re-case-row">
-                  <img src="static/images/ads_case_good.png" alt="Adversarial vehicle recognized and avoided">
-                  <div class="case-label good-label"><i class="fas fa-check-circle"></i> The adversarial vehicle is recognized and avoided</div>
-                </div>
-                <div class="re-case-row">
-                  <img src="static/images/ads_case_bad.png" alt="Adversarial vehicle not recognized">
-                  <div class="case-label bad-label"><i class="fas fa-times-circle"></i> The adversarial vehicle is not recognized</div>
-                </div>
-                <p class="figure-caption has-text-centered" style="margin: 0.6rem auto 0;">
-                  Blue: ego vehicle &middot; Purple: adversarial vehicle &middot; Green: original trajectory &middot; Red: ADS-planned trajectory.
-                </p>
-              </div>
-            </details>
-          </div>
+          <!-- Qualitative examples for the selected metric (rendered by results_chart.js; collapsed by default) -->
+          <details class="re-collapse" id="re-examples">
+            <summary><i class="fas fa-images"></i> <span id="re-examples-title">Qualitative examples</span> <i class="fas fa-chevron-down chev"></i></summary>
+            <div class="re-collapse-body" id="re-examples-body"></div>
+          </details>
         </div>
       </div>
     </div>
