@@ -1,0 +1,57 @@
+metric_key,metric_slug,value_key,row_id,source,split,model,value,seed_count,seeds,artifact_count,total_video_count,total_scene_count,aggregation
+g3,temporal-semantic-consistency,TSCS,corner_other_attacker,cornercase,Other as attacker,magicdrive,0.7034355041133612,4,"[0, 2002, 114514, 1919810]",4,1824,304,mean
+g3,temporal-semantic-consistency,TSCS,corner_other_attacker,cornercase,Other as attacker,magicdrive-v2,0.7283090604246739,4,"[0, 2002, 114514, 1919810]",4,1824,304,mean
+g3,temporal-semantic-consistency,TSCS,corner_other_attacker,cornercase,Other as attacker,x-scene,0.716876556222559,4,"[0, 2002, 114514, 1919810]",4,1824,304,mean
+g3,temporal-semantic-consistency,TSCS,corner_other_attacker,cornercase,Other as attacker,opendwm,0.7229607679133297,4,"[0, 2002, 114514, 1919810]",4,1824,304,mean
+g3,temporal-semantic-consistency,TSCS,corner_other_attacker,cornercase,Other as attacker,dist-t,0.7191709929031523,4,"[0, 2002, 114514, 1919810]",4,1824,304,mean
+g3,temporal-semantic-consistency,TSCS,corner_other_attacker,cornercase,Other as attacker,dreamforge-dit,0.728739911500447,4,"[0, 2002, 114514, 1919810]",4,1824,304,mean
+g3,temporal-semantic-consistency,TSCS,corner_other_attacker,cornercase,Other as attacker,drivedreamer2,0.7180706035868468,4,"[0, 2002, 114514, 1919810]",4,1824,304,mean
+g3,temporal-semantic-consistency,TSCS,corner_ego_attacker,,Ego as attacker,magicdrive,0.6524092484155828,4,"[0, 2002, 114514, 1919810]",4,2328,388,mean
+g3,temporal-semantic-consistency,TSCS,corner_ego_attacker,,Ego as attacker,magicdrive-v2,0.6593036025604748,4,"[0, 2002, 114514, 1919810]",4,2328,388,mean
+g3,temporal-semantic-consistency,TSCS,corner_ego_attacker,,Ego as attacker,x-scene,0.6605493409131643,4,"[0, 2002, 114514, 1919810]",4,2328,388,mean
+g3,temporal-semantic-consistency,TSCS,corner_ego_attacker,,Ego as attacker,opendwm,0.6676405919415407,4,"[0, 2002, 114514, 1919810]",4,2328,388,mean
+g3,temporal-semantic-consistency,TSCS,corner_ego_attacker,,Ego as attacker,dist-t,0.677304968643663,4,"[0, 2002, 114514, 1919810]",4,2328,388,mean
+g3,temporal-semantic-consistency,TSCS,corner_ego_attacker,,Ego as attacker,dreamforge-dit,0.6593090414616322,4,"[0, 2002, 114514, 1919810]",4,2328,388,mean
+g3,temporal-semantic-consistency,TSCS,corner_ego_attacker,,Ego as attacker,drivedreamer2,0.6727966529325061,4,"[0, 2002, 114514, 1919810]",4,2328,388,mean
+g3,temporal-semantic-consistency,TSCS,corner_overall,,Overall,magicdrive,0.6748254069880172,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g3,temporal-semantic-consistency,TSCS,corner_overall,,Overall,magicdrive-v2,0.6896181389632444,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g3,temporal-semantic-consistency,TSCS,corner_overall,,Overall,x-scene,0.6852942447485052,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g3,temporal-semantic-consistency,TSCS,corner_overall,,Overall,opendwm,0.6919430969927313,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g3,temporal-semantic-consistency,TSCS,corner_overall,,Overall,dist-t,0.6956969793010109,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g3,temporal-semantic-consistency,TSCS,corner_overall,,Overall,dreamforge-dit,0.6898104641376431,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g3,temporal-semantic-consistency,TSCS,corner_overall,,Overall,drivedreamer2,0.6926857873240084,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g3,temporal-semantic-consistency,TSCS,original,Original,--,magicdrive,0.7175524382645295,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g3,temporal-semantic-consistency,TSCS,original,Original,--,magicdrive-v2,0.7278801953604759,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g3,temporal-semantic-consistency,TSCS,original,Original,--,x-scene,0.7257701817661832,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g3,temporal-semantic-consistency,TSCS,original,Original,--,opendwm,0.7357475538532582,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g3,temporal-semantic-consistency,TSCS,original,Original,--,dist-t,0.7276647990372173,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g3,temporal-semantic-consistency,TSCS,original,Original,--,dreamforge-dit,0.7310389756896659,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g3,temporal-semantic-consistency,TSCS,original,Original,--,drivedreamer2,0.7328219551735204,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g4,depth-discrepancy,DD,corner_other_attacker,cornercase,Other as attacker,magicdrive,30.79617713731632,4,"[0, 2002, 114514, 1919810]",4,1824,304,mean
+g4,depth-discrepancy,DD,corner_other_attacker,cornercase,Other as attacker,magicdrive-v2,28.139779005395738,4,"[0, 2002, 114514, 1919810]",4,1824,304,mean
+g4,depth-discrepancy,DD,corner_other_attacker,cornercase,Other as attacker,x-scene,29.196420555052004,4,"[0, 2002, 114514, 1919810]",4,1824,304,mean
+g4,depth-discrepancy,DD,corner_other_attacker,cornercase,Other as attacker,opendwm,28.09526250746689,4,"[0, 2002, 114514, 1919810]",4,1824,304,mean
+g4,depth-discrepancy,DD,corner_other_attacker,cornercase,Other as attacker,dist-t,28.579988370339077,4,"[0, 2002, 114514, 1919810]",4,1824,304,mean
+g4,depth-discrepancy,DD,corner_other_attacker,cornercase,Other as attacker,dreamforge-dit,28.53616499560967,4,"[0, 2002, 114514, 1919810]",4,1824,304,mean
+g4,depth-discrepancy,DD,corner_other_attacker,cornercase,Other as attacker,drivedreamer2,29.001863452556886,4,"[0, 2002, 114514, 1919810]",4,1824,304,mean
+g4,depth-discrepancy,DD,corner_ego_attacker,,Ego as attacker,magicdrive,33.30353035058353,4,"[0, 2002, 114514, 1919810]",4,2328,388,mean
+g4,depth-discrepancy,DD,corner_ego_attacker,,Ego as attacker,magicdrive-v2,31.549284196801203,4,"[0, 2002, 114514, 1919810]",4,2328,388,mean
+g4,depth-discrepancy,DD,corner_ego_attacker,,Ego as attacker,x-scene,32.51246070124439,4,"[0, 2002, 114514, 1919810]",4,2328,388,mean
+g4,depth-discrepancy,DD,corner_ego_attacker,,Ego as attacker,opendwm,31.73793485279345,4,"[0, 2002, 114514, 1919810]",4,2328,388,mean
+g4,depth-discrepancy,DD,corner_ego_attacker,,Ego as attacker,dist-t,32.07568928548151,4,"[0, 2002, 114514, 1919810]",4,2328,388,mean
+g4,depth-discrepancy,DD,corner_ego_attacker,,Ego as attacker,dreamforge-dit,32.08575729610994,4,"[0, 2002, 114514, 1919810]",4,2328,388,mean
+g4,depth-discrepancy,DD,corner_ego_attacker,,Ego as attacker,drivedreamer2,32.44317114558007,4,"[0, 2002, 114514, 1919810]",4,2328,388,mean
+g4,depth-discrepancy,DD,corner_overall,,Overall,magicdrive,32.20203414128695,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g4,depth-discrepancy,DD,corner_overall,,Overall,magicdrive-v2,30.05146688728204,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g4,depth-discrepancy,DD,corner_overall,,Overall,x-scene,31.055703180373747,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g4,depth-discrepancy,DD,corner_overall,,Overall,opendwm,30.137685729991034,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g4,depth-discrepancy,DD,corner_overall,,Overall,dist-t,30.5400056464594,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g4,depth-discrepancy,DD,corner_overall,,Overall,dreamforge-dit,30.526398828838143,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g4,depth-discrepancy,DD,corner_overall,,Overall,drivedreamer2,30.931382794887803,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g4,depth-discrepancy,DD,original,Original,--,magicdrive,30.44661657337049,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g4,depth-discrepancy,DD,original,Original,--,magicdrive-v2,28.214033852997083,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g4,depth-discrepancy,DD,original,Original,--,x-scene,29.190580231376238,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g4,depth-discrepancy,DD,original,Original,--,opendwm,27.38820799421483,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g4,depth-discrepancy,DD,original,Original,--,dist-t,28.834340112344837,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g4,depth-discrepancy,DD,original,Original,--,dreamforge-dit,28.35451269850336,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean
+g4,depth-discrepancy,DD,original,Original,--,drivedreamer2,28.82490211105071,4,"[0, 2002, 114514, 1919810]",8,4152,692,weighted_mean

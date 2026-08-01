@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>WorldCorner: Evaluating Driving World Models for Safety-Critical Event Generation</title>
+  <meta name="title" content="WorldCorner: Evaluating Driving World Models for Safety-Critical Event Generation">
+  <meta name="description" content="WorldCorner is a benchmark for evaluating driving world models on safety-critical corner-case generation, built on the CornerScenes dataset of 1,200+ paired safety-critical scenarios adapted from nuScenes.">
+  <meta name="keywords" content="world model, autonomous driving, corner case, safety-critical, benchmark, video generation, nuScenes, CornerScenes">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="WorldCorner: Evaluating Driving World Models for Safety-Critical Event Generation">
+  <meta property="og:description" content="A benchmark for evaluating driving world models on safety-critical event generation across generation quality, controllability, critical event realization, and ADS functional utility.">
+
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico?v=2">
+  <link rel="apple-touch-icon" href="static/images/logo_icon.png">
+
+  <!-- All assets are local: the page works fully offline.
+       Bump ?v= after editing a JS/CSS file so browsers drop their cached copy. -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="static/css/index.css?v=3">
+
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/index.js?v=3"></script>
+  <script src="static/js/results_data.js?v=3"></script>
+  <script src="static/js/results_chart.js?v=3"></script>
+
+  <style>
+    :root {
+      --wc-blue: #002d5f; /* brand navy, sampled from the logo wordmark */
+      --wc-red: #fe2307;  /* brand red, sampled from the logo wordmark */
+      --cs-cyan: #0086b4; /* brand cyan, sampled from the CornerScenes "Scenes" wordmark */
+      --wc-g: #1f77b4;   /* generation quality */
+      --wc-c: #2ca02c;   /* controllability */
+      --wc-e: #ff7f0e;   /* critical event realization */
+      --wc-u: #b5779c;   /* ADS functional utility */
+    }
+    .publication-title { font-family: 'Google Sans', 'Noto Sans', sans-serif; }
+    /* Brand wordmarks in running text: WorldCorner = navy+red, CornerScenes = navy+cyan, always bold */
+    .bn { color: var(--wc-blue); font-weight: 700; }
+    .br { color: var(--wc-red); font-weight: 700; }
+    .bc { color: var(--cs-cyan); font-weight: 700; }
+    .subtitle-venue {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.25rem 0.9rem;
+      border: 1px solid #b5b5b5;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      color: #4a4a4a;
+    }
+    .figure-caption {
+      font-size: 0.92rem;
+      color: #5a5a5a;
+      margin-top: 0.6rem;
+      text-align: justify;
+    }
+    /* Notion-style reading column: everything below the TL;DR band is clamped to this width */
+    .wc-narrow { max-width: 820px !important; margin: 0 auto; }
+
+    /* Standard card-lift hover: raise 3px + deepen shadow on every card-like block */
+    .tldr-box, .dim-card, .takeaway, .re-card, .re-collapse, .stat-box,
+    .table-container, #BibTeX pre {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tldr-box:hover, .dim-card:hover, .takeaway:hover, .re-card:hover,
+    .re-collapse:hover, .stat-box:hover, .table-container:hover, #BibTeX pre:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tldr-box, .dim-card, .takeaway, .re-card, .re-collapse, .stat-box,
+      .table-container, #BibTeX pre {
+        transition: none;
+      }
+      .tldr-box:hover, .dim-card:hover, .takeaway:hover, .re-card:hover,
+      .re-collapse:hover, .stat-box:hover, .table-container:hover, #BibTeX pre:hover {
+        transform: none;
+      }
+    }
+
+    /* Framed card around the dataset table */
+    .table-container {
+      border: 1px solid #dedede;
+      border-radius: 10px;
+      background: #fff;
+      padding: 0.6rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    .dataset-table { margin-bottom: 0 !important; }
+    .section-divider { max-width: 820px; margin: 0 auto; border-top: 1px solid #ededed; }
+    .dim-card {
+      height: 100%;
+      border-radius: 10px;
+      border: 1px solid #e8e8e8;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+    }
+    .dim-card .card-head {
+      padding: 0.9rem 1.1rem;
+      border-radius: 10px 10px 0 0;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .dim-card .card-body { padding: 1rem 1.1rem 1.2rem; font-size: 0.93rem; }
+    .dim-card .card-body p { margin-bottom: 0.6rem; color: #555; }
+    .dim-card .metric { margin-bottom: 0.45rem; line-height: 1.35; }
+    .dim-card .metric b { color: #363636; }
+    .head-g { background: var(--wc-g); }
+    .head-c { background: var(--wc-c); }
+    .head-e { background: var(--wc-e); }
+    .head-u { background: var(--wc-u); }
+    .stat-box { text-align: center; padding: 1rem 0.5rem; background: #fff; border-radius: 10px; }
+    .stat-box .num { font-size: 2.1rem; font-weight: 800; color: var(--wc-blue); line-height: 1.1; }
+    .stat-box .lbl { font-size: 0.9rem; color: #6a6a6a; margin-top: 0.25rem; }
+    .takeaway {
+      border-left: 4px solid var(--wc-blue);
+      background: #f8f9fc;
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      text-align: left;
+    }
+    .takeaway b { color: #363636; }
+    .model-tag { margin: 0.2rem; font-size: 0.9rem; }
+    .case-pair img { border: 1px solid #ececec; border-radius: 6px; }
+    .case-label { font-weight: 700; margin-top: 0.4rem; }
+    .good-label { color: #1f8a3b; }
+    .bad-label { color: #d03b3b; }
+    .dataset-table td, .dataset-table th { font-size: 0.9rem; vertical-align: middle; }
+
+    /* Logo slot: drop static/images/logo.png in place and it appears automatically */
+    .logo-slot { margin-bottom: 0.75rem; }
+    .logo-slot img { height: 96px; width: auto; }
+    /* CornerScenes dataset logo as the section title, with a light tagline */
+    .cs-logo { display: block; height: 76px; width: auto; margin: 0 auto 0.5rem; }
+    .cs-tagline {
+      font-size: 0.95rem; color: #9a9a9a; letter-spacing: 0.04em;
+      margin-bottom: 1.6rem; text-align: center;
+    }
+
+    /* Unified light-brand buttons (CornerScenes tint), hover matches the template's dark buttons */
+    .button.cs-button {
+      background: linear-gradient(135deg, #eaf6fe 0%, #d4edfb 100%) !important;
+      border: none !important;
+      color: #0b5f92 !important;
+      box-shadow: var(--shadow-md);
+    }
+    .button.cs-button:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      background: linear-gradient(135deg, #ddf0fc 0%, #c3e5f9 100%) !important;
+      color: #084a72 !important;
+    }
+    .button.cs-button:active {
+      transform: translateY(0);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* TL;DR block */
+    .tldr-box {
+      max-width: 820px; margin: 0 auto;
+      background: #f6f8fd; border: 1px solid #e3eaf8; border-radius: 10px;
+      padding: 1.4rem 1.8rem; font-size: 1.15rem; line-height: 1.6; text-align: left;
+    }
+    .tldr-box .tldr-tag {
+      display: inline-block; background: var(--wc-blue); color: #fff;
+      font-weight: 700; font-size: 0.85rem; border-radius: 6px;
+      padding: 0.15rem 0.6rem; margin-right: 0.5rem; vertical-align: 0.12em;
+    }
+
+    /* Results explorer */
+    .re-wrap { max-width: 1000px; margin: 0 auto; }
+    .re-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 1.1rem; }
+    .re-tab {
+      border: 1px solid #dbdbdb; background: #fff; color: #4a4a4a;
+      border-radius: 999px; padding: 0.5rem 1.15rem; font-size: 0.98rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .re-tab:hover { border-color: var(--dim-color); color: var(--dim-color); }
+    .re-tab.is-active { background: var(--dim-color); border-color: var(--dim-color); color: #fff; }
+    /* metric pills and split control always occupy two separate rows */
+    .re-controls { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; margin-bottom: 0.9rem; }
+    .re-metrics { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+    .re-pill {
+      border: 1px solid #dbdbdb; background: #fff; color: #4a4a4a;
+      border-radius: 8px; padding: 0.32rem 0.7rem; font-size: 0.85rem; cursor: pointer;
+    }
+    .re-pill:hover { border-color: #b5b5b5; }
+    .re-pill.is-active { background: #363636; border-color: #363636; color: #fff; }
+    .re-splits { display: inline-flex; border: 1px solid #dbdbdb; border-radius: 8px; overflow: hidden; }
+    .re-seg {
+      border: none; background: #fff; color: #4a4a4a; padding: 0.38rem 0.8rem;
+      font-size: 0.85rem; cursor: pointer; border-right: 1px solid #dbdbdb;
+    }
+    .re-seg:last-child { border-right: none; }
+    .re-seg.is-active { background: #363636; color: #fff; }
+    .re-card {
+      position: relative; background: #fcfcfb; border: 1px solid #e8e8e8;
+      border-radius: 12px; padding: 1.2rem 1.4rem 1rem; box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      text-align: left;
+    }
+    .re-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.4rem; }
+    .re-metric-title { font-size: 1.15rem; font-weight: 700; color: #363636; }
+    .re-code {
+      display: inline-block; color: #fff; font-size: 0.8rem; font-weight: 700;
+      border-radius: 6px; padding: 0.1rem 0.5rem; margin-right: 0.35rem; vertical-align: 0.08em;
+    }
+    .re-metric-desc { font-size: 0.88rem; color: #6a6a6a; margin-top: 0.25rem; max-width: 640px; }
+    .re-table-btn {
+      flex-shrink: 0; border: 1px solid #dbdbdb; background: #fff; border-radius: 8px;
+      padding: 0.35rem 0.8rem; font-size: 0.85rem; color: #4a4a4a; cursor: pointer;
+    }
+    .re-table-btn:hover { background: #f5f5f5; }
+    .re-legend { display: flex; flex-wrap: wrap; gap: 1.1rem; margin: 0.5rem 0 0.4rem; }
+    .re-key { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: #52514e; }
+    .re-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; }
+    /* I-bar legend key: 10px-wide box so the swatch-to-text spacing matches the color chips */
+    .re-ibar {
+      display: inline-block; width: 10px; height: 14px; position: relative;
+      background: linear-gradient(#3f3e3b, #3f3e3b) no-repeat center / 2px 100%;
+    }
+    .re-ibar::before, .re-ibar::after {
+      content: ''; position: absolute; left: 1px; width: 8px; height: 2px; background: #3f3e3b;
+    }
+    .re-ibar::before { top: 0; } .re-ibar::after { bottom: 0; }
+    #re-tooltip {
+      position: absolute; pointer-events: none; opacity: 0; transition: opacity 0.12s;
+      background: #262625; color: #fff; font-size: 0.82rem; line-height: 1.45;
+      border-radius: 8px; padding: 0.5rem 0.7rem; max-width: 260px; z-index: 30;
+    }
+    #re-tooltip .re-tt-unit { color: #c3c2b7; font-size: 0.75rem; }
+    #re-table table { font-size: 0.9rem; }
+
+    /* Collapsible qualitative examples: closed by default, one image per row when open */
+    .re-collapse {
+      max-width: 1000px; margin: 1.2rem auto 0;
+      border: 1px solid #e8e8e8; border-radius: 10px; background: #fff;
+    }
+    .re-collapse summary {
+      cursor: pointer; padding: 0.85rem 1.2rem; list-style: none;
+      display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+      font-weight: 700; font-size: 0.95rem; color: #4a4a4a;
+    }
+    .re-collapse summary::-webkit-details-marker { display: none; }
+    .re-collapse summary:hover { color: #363636; }
+    .re-collapse summary .chev { transition: transform 0.2s; font-size: 0.8rem; color: #898781; }
+    .re-collapse[open] summary .chev { transform: rotate(180deg); }
+    .re-collapse-body { padding: 0.2rem 1.2rem 1.3rem; }
+    .re-case-row { margin-top: 1rem; text-align: center; }
+    .re-case-row img {
+      display: block; width: 100%; max-width: 940px; margin: 0 auto 0.45rem;
+      border: 1px solid #ececec; border-radius: 6px;
+    }
+    .bibtex-wrapper { position: relative; }
+    .copy-bibtex-btn {
+      position: absolute; top: 0.6rem; right: 0.6rem;
+      border: 1px solid #dbdbdb; background: #fff; border-radius: 6px;
+      padding: 0.3rem 0.7rem; cursor: pointer; font-size: 0.85rem; color: #4a4a4a;
+    }
+    .copy-bibtex-btn:hover { background: #f5f5f5; }
+    .hero.teaser-hero { background-color: #fafbfc; }
+  </style>
+</head>
+<body>
+
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- ================= Hero ================= -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <!-- Logo slot: place the file at static/images/logo.png (SVG: change src to logo.svg).
+                 The slot hides itself automatically while the file is missing. -->
+            <div class="logo-slot">
+              <img src="static/images/logo.png" alt="WorldCorner logo"
+                   onerror="this.parentElement.style.display='none'">
+            </div>
+            <h1 class="title is-1 publication-title">
+              <span style="color: var(--wc-blue);">World</span><span style="color: var(--wc-red);">Corner</span>: Evaluating Driving World Models for Safety-Critical Event Generation
+            </h1>
+
+            <div class="is-size-5 publication-authors">
+              <!-- TODO: 上线前请确认署名顺序与个人主页链接 -->
+              <span class="author-block">Jiawei Wang<sup>1*</sup>,</span>
+              <span class="author-block">Bodong Bi<sup>1*</sup>,</span>
+              <span class="author-block">Kaiyang Luo<sup>1</sup>,</span>
+              <span class="author-block">Xujie Song<sup>1</sup>,</span>
+              <span class="author-block">Shaowei Hua<sup>1</sup>,</span>
+              <span class="author-block">Haowei Sun<sup>2</sup>,</span>
+              <span class="author-block">Jun Gao<sup>1,3</sup>,</span>
+              <span class="author-block">Henry X. Liu<sup>1&#8224;</sup></span>
+            </div>
+
+            <div class="is-size-6 publication-authors" style="margin-top: 0.4rem;">
+              <span class="author-block"><sup>1</sup>University of Michigan &nbsp;&nbsp;</span>
+              <span class="author-block"><sup>2</sup>Laplace Intelligence &nbsp;&nbsp;</span>
+              <span class="author-block"><sup>3</sup>NVIDIA</span>
+            </div>
+            <div class="is-size-6 has-text-grey" style="margin-top: 0.3rem;">
+              <span class="eql-cntrb"><sup>*</sup>Equal contribution &nbsp;&nbsp; <sup>&#8224;</sup>Corresponding author</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="static/pdfs/worldcorner_paper.pdf" target="_blank" class="external-link button is-normal is-rounded cs-button">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+                <!-- TODO: 补充代码仓库链接 -->
+                <span class="link-block">
+                  <a href="#" class="external-link button is-normal is-rounded cs-button" title="Coming soon">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>Code (soon)</span>
+                  </a>
+                </span>
+                <!-- TODO: 补充 CornerScenes 数据集下载链接 -->
+                <span class="link-block">
+                  <a href="#" class="external-link button is-normal is-rounded cs-button" title="Coming soon">
+                    <span class="icon"><i class="fas fa-database"></i></span>
+                    <span><span class="bn">Corner</span><span class="bc">Scenes</span>&nbsp;(soon)</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TL;DR ================= -->
+  <section class="hero teaser-hero">
+    <div class="container is-max-widescreen">
+      <div class="hero-body" style="padding-top: 1.2rem; padding-bottom: 1.6rem;">
+        <div class="tldr-box">
+          <span class="tldr-tag">TL;DR</span>
+          We introduce <span class="bn">World</span><span class="br">Corner</span>, the first benchmark dedicated to evaluating driving world models on
+          safety-critical corner-case generation. Built on <span class="bn">Corner</span><span class="bc">Scenes</span> &mdash; 1,200+ safety-critical scenarios
+          adapted from real nuScenes scenes, each paired with its original normal counterpart &mdash; it evaluates
+          generated videos across four complementary dimensions: <i>generation quality</i>, <i>controllability</i>,
+          <i>critical event realization</i>, and <i>ADS functional utility</i>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Abstract ================= -->
+  <section class="section">
+    <div class="container wc-narrow">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Driving world models promise scalable synthesis of corner cases that are rare but critical for autonomous
+              vehicle deployment. However, the ability to generate corner cases does not guarantee their quality, and
+              existing evaluations of these models largely focus on normal driving scenarios. We introduce
+              <span class="bn">World</span><span class="br">Corner</span>, a benchmark for evaluating driving world models on safety-critical event generation.
+              We first build <span class="bn">Corner</span><span class="bc">Scenes</span>, a dataset of more than 1,200 safety-critical scenarios adapted from
+              nuScenes, each paired with its original normal scene. Four complementary dimensions are then designed to
+              evaluate the generated videos: <i>generation quality</i>, <i>controllability</i>, <i>critical event
+              realization</i>, and <i>ADS functional utility</i>, complemented by a human study. Benchmarking results
+              indicate broad performance degradation on corner cases and a tendency to fall back on normal-driving
+              priors, and show that conventional quality metrics cannot capture the faithful generation of the intended
+              safety-critical event. <span class="bn">World</span><span class="br">Corner</span> establishes a foundation for evaluating corner case generation in world
+              models, and shifts the target from perceptual realism toward safety-oriented fidelity for physical AI systems.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ================= Pipeline ================= -->
+  <section class="section">
+    <div class="container wc-narrow">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">Benchmark Pipeline</h2>
+          <img src="static/images/overall_pipeline.png" alt="Overview of the WorldCorner benchmark pipeline" style="width: 100%;">
+          <p class="figure-caption">
+            <b>Overview of the <span class="bn">World</span><span class="br">Corner</span> benchmark pipeline.</b> Behaviors in normal nuScenes scenarios are modified via
+            adversarial generation to construct the safety-critical scenarios in <span class="bn">Corner</span><span class="bc">Scenes</span>. Control conditions are then
+            extracted &mdash; in particular the HD map and the 3D control boxes of the surrounding traffic &mdash; which specify the
+            scenario layout and encode the safety-critical interaction. These conditions drive video generation, and the
+            resulting videos are evaluated across four dimensions comprising 12 metrics in total.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ================= CornerScenes ================= -->
+  <section class="section">
+    <div class="container wc-narrow">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <img class="cs-logo" src="static/images/cornerscenes_logo.png" alt="The CornerScenes Dataset">
+          <p class="cs-tagline">A large-scale corner-case dataset</p>
+          <div class="content has-text-justified">
+            <p>
+              <span class="bn">Corner</span><span class="bc">Scenes</span> turns real nuScenes scenes into safety-critical
+              corner cases: CTG++ modifies only the trajectories of a selected high-risk vehicle pair &mdash; under two
+              adversarial roles, <b>Other-as-Attacker</b> and <b>Ego-as-Attacker</b> &mdash; while the road structure,
+              background traffic, and environment context remain untouched. Each corner case is paired with its original
+              normal scene.
+            </p>
+          </div>
+
+          <div class="columns is-centered" style="margin-top: 1rem;">
+            <div class="column"><div class="stat-box"><div class="num">1,271</div><div class="lbl">safety-critical scenes</div></div></div>
+            <div class="column"><div class="stat-box"><div class="num">2</div><div class="lbl">adversarial roles</div></div></div>
+            <div class="column"><div class="stat-box"><div class="num">1:1</div><div class="lbl">paired normal scenes</div></div></div>
+            <div class="column"><div class="stat-box"><div class="num">173</div><div class="lbl">evaluation scenes (val split)</div></div></div>
+            <div class="column"><div class="stat-box"><div class="num">~60</div><div class="lbl">avg. frames per scene</div></div></div>
+          </div>
+
+          <div class="table-container">
+            <table class="table is-bordered is-striped is-fullwidth dataset-table has-text-centered">
+              <thead>
+                <tr>
+                  <th rowspan="2">Split</th>
+                  <th rowspan="2">Adversarial Mode</th>
+                  <th rowspan="2">Entries</th>
+                  <th rowspan="2">Avg. Frames</th>
+                  <th rowspan="2">Avg. Agents</th>
+                  <th colspan="3">Event Type Distribution</th>
+                </tr>
+                <tr><th>FRONT</th><th>SIDE</th><th>REAR</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>train</td><td>Other-as-Attacker</td><td>526</td><td>60.2</td><td>48.8</td><td>99</td><td>91</td><td>336</td></tr>
+                <tr><td>train</td><td>Ego-as-Attacker</td><td>572</td><td>61.0</td><td>50.2</td><td>216</td><td>183</td><td>173</td></tr>
+                <tr><td>val</td><td>Other-as-Attacker</td><td>76</td><td>59.3</td><td>36.9</td><td>6</td><td>21</td><td>49</td></tr>
+                <tr><td>val</td><td>Ego-as-Attacker</td><td>97</td><td>62.7</td><td>42.4</td><td>71</td><td>25</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="figure-caption has-text-centered">
+            <span class="bn">Corner</span><span class="bc">Scenes</span> statistics. The validation split (173 scenes, unseen by all benchmarked models) is used for evaluation;
+            the training-split scenes are released to support future work.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ================= Evaluation Dimensions ================= -->
+  <section class="section">
+    <div class="container wc-narrow">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">Four Evaluation Dimensions, 12 Metrics</h2>
+          <p class="subtitle is-6" style="max-width: 860px; margin: 0 auto 2rem;">
+            The first two dimensions test whether performance <i>degrades</i> under safety-critical conditions;
+            the latter two examine <i>event-level fidelity</i> and <i>downstream utility</i>. Metrics are reported
+            separately rather than aggregated, as they capture distinct and non-monotonically related capabilities.
+          </p>
+          <div class="columns is-multiline">
+            <div class="column is-full">
+              <div class="dim-card">
+                <div class="card-head head-g">Generation Quality</div>
+                <div class="card-body has-text-left">
+                  <p>Are the generated scenes visually authentic, temporally cohesive, and semantically sound?</p>
+                  <div class="metric"><b>G1&nbsp;Subject Fidelity</b> &mdash; instance-level visual realism of generated objects</div>
+                  <div class="metric"><b>G2&nbsp;Subject Coherence</b> &mdash; temporal persistence of object identity</div>
+                  <div class="metric"><b>G3&nbsp;Depth Discrepancy</b> &mdash; geometric integrity over time</div>
+                  <div class="metric"><b>G4&nbsp;Semantic Consistency</b> &mdash; temporal stability of scene semantics</div>
+                </div>
+              </div>
+            </div>
+            <div class="column is-full">
+              <div class="dim-card">
+                <div class="card-head head-c">Controllability</div>
+                <div class="card-body has-text-left">
+                  <p>Does the generated video follow the full scene-layout control conditions?</p>
+                  <div class="metric"><b>C1&nbsp;Map Layout Alignment</b> &mdash; BEV road-layout mIoU vs. the map condition</div>
+                  <div class="metric"><b>C2&nbsp;2D Object Alignment</b> &mdash; image-plane placement of controlled participants</div>
+                  <div class="metric"><b>C3&nbsp;3D Object Alignment</b> &mdash; object realization (C3.1) and realized-object quality (C3.2)</div>
+                  <div class="metric"><b>C4&nbsp;Hallucination</b> &mdash; participants absent from the control condition</div>
+                </div>
+              </div>
+            </div>
+            <div class="column is-full">
+              <div class="dim-card">
+                <div class="card-head head-e">Critical Event Realization</div>
+                <div class="card-body has-text-left">
+                  <p>Is the intended safety-critical event itself faithfully reproduced over time?</p>
+                  <div class="metric"><b>E1&nbsp;Progression Correctness</b> &mdash; the critical vehicle persists throughout the event</div>
+                  <div class="metric"><b>E2&nbsp;Event Type Correctness</b> &mdash; front / side / rear contact type matches the condition</div>
+                  <div class="metric"><b>E3&nbsp;Severity Deviation</b> &mdash; deviation in inter-vehicle distance and closing speed</div>
+                </div>
+              </div>
+            </div>
+            <div class="column is-full">
+              <div class="dim-card">
+                <div class="card-head head-u">ADS Functional Utility</div>
+                <div class="card-body has-text-left">
+                  <p>Can an end-to-end ADS correctly interpret the safety-relevant content and react?</p>
+                  <div class="metric"><b>U1&nbsp;Risk Unawareness</b> &mdash; cumulative BEV footprint overlap between ego and adversarial vehicles along the ADS-planned trajectory, averaged over UniAD, SparseDrive, and DiffusionDrive</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ================= Results ================= -->
+  <section class="section">
+    <div class="container wc-narrow">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">Benchmarking Results</h2>
+          <p class="subtitle is-6" style="max-width: 860px; margin: 0 auto 1.5rem;">
+            We evaluate <b>seven representative driving world models</b>, all trained on nuScenes and sharing similar
+            structured control conditions for a fair comparison:
+          </p>
+          <div style="margin-bottom: 2rem;">
+            <span class="tag is-medium model-tag">MagicDrive</span>
+            <span class="tag is-medium model-tag">MagicDrive-V2</span>
+            <span class="tag is-medium model-tag">DriveDreamer-2</span>
+            <span class="tag is-medium model-tag">DreamForge</span>
+            <span class="tag is-medium model-tag">DiST-4D</span>
+            <span class="tag is-medium model-tag">OpenDWM</span>
+            <span class="tag is-medium model-tag">X-Scene</span>
+          </div>
+
+          <!-- Interactive results explorer (rendered by static/js/results_chart.js
+               from static/js/results_data.js, generated out of the CSV copies in
+               static/data/source) -->
+          <div class="re-wrap">
+            <div id="re-tabs" class="re-tabs"></div>
+            <div class="re-controls">
+              <div id="re-metrics" class="re-metrics"></div>
+              <div id="re-splits" class="re-splits" title="Adversarial role of the corner cases"></div>
+            </div>
+            <div class="re-card">
+              <div class="re-card-head">
+                <div>
+                  <div class="re-metric-title" id="re-title"></div>
+                  <div class="re-metric-desc" id="re-desc"></div>
+                </div>
+                <button class="re-table-btn" id="re-table-btn"><i class="fas fa-table"></i>&nbsp; Data table</button>
+              </div>
+              <div id="re-legend" class="re-legend"></div>
+              <div style="position: relative;">
+                <div id="re-chart"></div>
+                <div id="re-tooltip"></div>
+              </div>
+              <div id="re-table" style="display: none;"></div>
+            </div>
+            <p class="figure-caption has-text-centered" style="margin-top: 0.6rem;">
+              All values are averaged over four random seeds on the <span class="bn">Corner</span><span class="bc">Scenes</span> evaluation split.
+              <i>Other as Attacker</i>: another vehicle approaches the ego vehicle;
+              <i>Ego as Attacker</i>: the ego vehicle approaches another vehicle.
+              The I-shaped marker shows each model's score on the paired normal driving scenes, where available.
+            </p>
+          </div>
+
+          <!-- Per-dimension qualitative examples (toggled with the tabs above; collapsed by default) -->
+          <div data-dim-block="G">
+            <details class="re-collapse">
+              <summary><i class="fas fa-images"></i> Qualitative examples &mdash; subject fidelity of the key vehicle <i class="fas fa-chevron-down chev"></i></summary>
+              <div class="re-collapse-body">
+                <div class="re-case-row">
+                  <img src="static/images/case_g1_good.png" alt="High subject fidelity example">
+                  <div class="case-label good-label"><i class="fas fa-check-circle"></i> Key vehicle rendered completely and sharply</div>
+                </div>
+                <div class="re-case-row">
+                  <img src="static/images/case_g1_bad.png" alt="Low subject fidelity example">
+                  <div class="case-label bad-label"><i class="fas fa-times-circle"></i> Key vehicle rendered with low quality</div>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div data-dim-block="C" style="display: none;">
+            <details class="re-collapse">
+              <summary><i class="fas fa-images"></i> Qualitative examples &mdash; object alignment against the control boxes <i class="fas fa-chevron-down chev"></i></summary>
+              <div class="re-collapse-body">
+                <div class="re-case-row">
+                  <img src="static/images/case_2d_good.png" alt="Good 2D object alignment case">
+                  <div class="case-label good-label"><i class="fas fa-check-circle"></i> Controlled vehicle realized at the specified 2D location</div>
+                </div>
+                <div class="re-case-row">
+                  <img src="static/images/case_2d_bad.png" alt="Bad 2D object alignment case">
+                  <div class="case-label bad-label"><i class="fas fa-times-circle"></i> 2D alignment failure: the vehicle drifts from the specified location</div>
+                </div>
+                <div class="re-case-row">
+                  <img src="static/images/case_3d_good.png" alt="Good 3D object alignment case">
+                  <div class="case-label good-label"><i class="fas fa-check-circle"></i> 3D detections from the generated video match the control boxes</div>
+                </div>
+                <div class="re-case-row">
+                  <img src="static/images/case_3d_bad.png" alt="Bad 3D object alignment case">
+                  <div class="case-label bad-label"><i class="fas fa-times-circle"></i> 3D alignment failure: the realized object deviates from the specified geometry</div>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div data-dim-block="E" style="display: none;">
+            <details class="re-collapse">
+              <summary><i class="fas fa-images"></i> Qualitative examples &mdash; realization of the intended event <i class="fas fa-chevron-down chev"></i></summary>
+              <div class="re-collapse-body">
+                <div class="re-case-row">
+                  <img src="static/images/case_e1_good.png" alt="Event progression correctly realized">
+                  <div class="case-label good-label"><i class="fas fa-check-circle"></i> Event progression realized</div>
+                </div>
+                <div class="re-case-row">
+                  <img src="static/images/case_e1_bad.png" alt="Event progression failed">
+                  <div class="case-label bad-label"><i class="fas fa-times-circle"></i> Critical vehicle lost during the event</div>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div data-dim-block="U" style="display: none;">
+            <details class="re-collapse">
+              <summary><i class="fas fa-images"></i> Qualitative examples &mdash; ADS response to the generated scene <i class="fas fa-chevron-down chev"></i></summary>
+              <div class="re-collapse-body">
+                <div class="re-case-row">
+                  <img src="static/images/ads_case_good.png" alt="Adversarial vehicle recognized and avoided">
+                  <div class="case-label good-label"><i class="fas fa-check-circle"></i> The adversarial vehicle is recognized and avoided</div>
+                </div>
+                <div class="re-case-row">
+                  <img src="static/images/ads_case_bad.png" alt="Adversarial vehicle not recognized">
+                  <div class="case-label bad-label"><i class="fas fa-times-circle"></i> The adversarial vehicle is not recognized</div>
+                </div>
+                <p class="figure-caption has-text-centered" style="margin: 0.6rem auto 0;">
+                  Blue: ego vehicle &middot; Purple: adversarial vehicle &middot; Green: original trajectory &middot; Red: ADS-planned trajectory.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Key Takeaways ================= -->
+  <section class="section">
+    <div class="container wc-narrow">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">Observations &amp; Insights</h2>
+          <div class="takeaway">
+            <b>1. Normal-scene performance masks corner-case failures.</b>
+            Across most metrics, world models consistently perform worse on corner cases than on paired normal scenes.
+            The gap is attributable to the interaction itself, not scene composition. Evaluating on normal scenes alone
+            overstates a model's readiness for safety-critical scenario synthesis.
+          </div>
+          <div class="takeaway">
+            <b>2. Object realization does not imply event realization.</b>
+            High visual quality and successful realization of the critical vehicle do not translate into faithful
+            reproduction of event type and severity. A high-risk interaction is defined by how behaviors evolve over
+            time &mdash; both generation models and evaluation frameworks must explicitly capture multi-agent interaction.
+          </div>
+          <div class="takeaway">
+            <b>3. Corner-case generation is bottlenecked by learned scene priors.</b>
+            Models follow control conditions poorly when those conditions require deviating from normal driving patterns,
+            degrading most when the ego vehicle acts as the attacker: models continue the motion priors learned from
+            training data rather than realize the intended abnormal interactions.
+          </div>
+          <div class="takeaway">
+            <b>4. Perceptual realism does not imply functional utility.</b>
+            Rankings on generation quality and controllability have no monotonic relationship to ADS functional utility.
+            This reframes a central question for synthetic data: <i>how real is real enough?</i> The answer depends not on
+            absolute perceptual realism but on whether the critical information survives generation and remains
+            recoverable throughout the downstream decision pipeline.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BibTeX ================= -->
+  <section class="section" id="BibTeX">
+    <div class="container wc-narrow content">
+      <h2 class="title">BibTeX</h2>
+      <div class="bibtex-wrapper">
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()"><i class="fas fa-copy"></i> <span class="copy-text">Copy</span></button>
+<pre><code id="bibtex-code">@misc{worldcorner2026,
+  title  = {WorldCorner: Evaluating Driving World Models for Safety-Critical Event Generation},
+  author = {Wang, Jiawei and Bi, Bodong and Luo, Kaiyang and Song, Xujie and Hua, Shaowei and Sun, Haowei and Gao, Jun and Liu, Henry X.},
+  year   = {2026},
+  note   = {Under review}
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Footer ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content has-text-centered">
+            <p style="font-size: 0.9rem;">
+              This page was built using the
+              <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>,
+              adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              This website is licensed under a
+              <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

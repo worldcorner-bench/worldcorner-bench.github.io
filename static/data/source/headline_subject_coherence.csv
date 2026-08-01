@@ -1,0 +1,5 @@
+split,magicdrive__all,magicdrive__adv,magicdrive-v2__all,magicdrive-v2__adv,x-scene__all,x-scene__adv,opendwm__all,opendwm__adv,dist-t__all,dist-t__adv,dreamforge-dit__all,dreamforge-dit__adv,drivedreamer2__all,drivedreamer2__adv
+Other as attacker,0.732,0.718,0.773,0.758,0.756,0.728,0.771,0.724,0.776,0.741,0.772,0.738,0.769,0.735
+Ego as attacker,0.696,0.678,0.731,0.694,0.725,0.708,0.727,0.704,0.731,0.71,0.728,0.703,0.723,0.716
+Overall,0.711,0.696,0.749,0.722,0.738,0.717,0.746,0.713,0.75,0.723,0.747,0.718,0.743,0.724
+Original,0.731,,0.777,,0.756,,0.779,,0.773,,0.775,,0.772,
