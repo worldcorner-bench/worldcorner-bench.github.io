@@ -163,8 +163,13 @@
     const plotH = D.models.length * groupH;
     const H = plotH + mT + mB;
 
+    // shared axis across ALL splits so Overall / Other / Ego charts are directly comparable
     const allVals = [];
-    seriesVals.forEach(vs => vs.forEach(v => { if (v != null) allVals.push(v); }));
+    m.series.forEach(s => {
+      D.splits.forEach(sp => {
+        (s.values[sp] || []).forEach(v => { if (v != null) allVals.push(v); });
+      });
+    });
     if (ref) ref.forEach(v => { if (v != null) allVals.push(v); });
     const dataMax = Math.max.apply(null, allVals);
     const axisMax = m.axisMax || dataMax * 1.14;
