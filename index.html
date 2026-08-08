@@ -19,13 +19,13 @@
        Bump ?v= after editing a JS/CSS file so browsers drop their cached copy. -->
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=3">
+  <link rel="stylesheet" href="static/css/index.css?v=4">
 
   <script defer src="static/js/fontawesome.all.min.js"></script>
   <script src="static/js/index.js?v=3"></script>
   <script src="static/js/results_data.js?v=3"></script>
   <script src="static/js/results_chart.js?v=6"></script>
-  <script src="static/js/case_study.js?v=1"></script>
+  <script src="static/js/case_study.js?v=2"></script>
 
   <style>
     :root {
@@ -37,6 +37,27 @@
       --wc-e: #ff7f0e;   /* critical event realization */
       --wc-u: #b5779c;   /* ADS functional utility */
     }
+    /* Shared top navigation (kept identical on cases.html) */
+    .wc-nav {
+      position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(8px); border-bottom: 1px solid #ececec;
+    }
+    .wc-nav-inner {
+      max-width: 1400px; margin: 0 auto; padding: 0.5rem 1.4rem;
+      display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;
+    }
+    .wc-nav-brand { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; font-size: 1.02rem; }
+    .wc-nav-brand img { height: 26px; width: auto; }
+    .wc-nav-tabs { display: flex; gap: 0.35rem; }
+    .wc-tab {
+      padding: 0.36rem 0.95rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600;
+      color: #5a5a5a; text-decoration: none; transition: background 0.15s, color 0.15s;
+    }
+    .wc-tab:hover { background: #f2f5f9; color: var(--wc-blue); }
+    .wc-tab.is-active { background: var(--wc-blue); color: #fff; }
+    .wc-nav-note { flex: 1; text-align: right; font-size: 0.8rem; color: #9a9a9a; }
+    @media (max-width: 760px) { .wc-nav-note { display: none; } }
+
     .publication-title { font-family: 'Google Sans', 'Noto Sans', sans-serif; }
     /* Brand wordmarks in running text: WorldCorner = navy+red, CornerScenes = navy+cyan, always bold */
     .bn { color: var(--wc-blue); font-weight: 700; }
@@ -253,6 +274,18 @@
     .re-collapse summary .chev { transition: transform 0.2s; font-size: 0.8rem; color: #898781; }
     .re-collapse[open] summary .chev { transform: rotate(180deg); }
     .re-collapse-body { padding: 0.2rem 1.2rem 1.3rem; }
+
+    /* Same fold idiom as .re-collapse, but for a whole section: no card chrome,
+       the section heading itself is the control. */
+    .wc-fold > summary {
+      cursor: pointer; list-style: none;
+      display: flex; align-items: baseline; justify-content: center; gap: 0.6rem;
+    }
+    .wc-fold > summary::-webkit-details-marker { display: none; }
+    .wc-fold > summary .title.is-3 { margin-bottom: 1.2rem !important; }
+    .wc-fold > summary .chev { transition: transform 0.2s; font-size: 0.8rem; color: #898781; }
+    .wc-fold[open] > summary .chev { transform: rotate(180deg); }
+    .wc-fold > summary:hover .chev { color: #363636; }
     .re-case-row { margin-top: 1rem; text-align: center; }
     .re-case-row img {
       display: block; width: 100%; max-width: 940px; margin: 0 auto 0.45rem;
@@ -354,6 +387,20 @@
 </head>
 <body>
 
+  <nav class="wc-nav">
+    <div class="wc-nav-inner">
+      <a class="wc-nav-brand" href="index.html">
+        <img src="static/images/logo_icon.png" alt="" onerror="this.style.display='none'">
+        <span><span class="bn">World</span><span class="br">Corner</span></span>
+      </a>
+      <div class="wc-nav-tabs">
+        <a class="wc-tab is-active" href="index.html">Overview</a>
+        <a class="wc-tab" href="cases.html">Model Comparison</a>
+      </div>
+      <span class="wc-nav-note">Seven world models, side by side on one corner case</span>
+    </div>
+  </nav>
+
   <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
     <i class="fas fa-chevron-up"></i>
   </button>
@@ -446,7 +493,13 @@
     <div class="container wc-narrow">
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
-          <h2 class="title is-3">Abstract</h2>
+          <!-- Foldable: <details open> keeps it visible on load; drop "open" to
+               have the page start collapsed. -->
+          <details class="wc-fold" open>
+            <summary>
+              <h2 class="title is-3">Abstract</h2>
+              <i class="fas fa-chevron-down chev"></i>
+            </summary>
           <div class="content has-text-justified">
             <p>
               Driving world models promise scalable synthesis of corner cases that are rare but critical for autonomous
@@ -463,6 +516,7 @@
               models, and shifts the target from perceptual realism toward safety-oriented fidelity for physical AI systems.
             </p>
           </div>
+          </details>
         </div>
       </div>
     </div>
@@ -696,6 +750,11 @@
             </p>
             <div id="cs-caption" class="cs-caption"></div>
             <div id="cs-thumbs" class="cs-thumbs"></div>
+            <p class="figure-caption has-text-centered" style="margin-top: 1rem;">
+              Each pair is one control condition rendered by two models. To see
+              <b>all seven models at once</b> on these and further cases, open the
+              <a href="cases.html">Model Comparison</a> page.
+            </p>
           </div>
         </div>
       </div>

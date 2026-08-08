@@ -10,49 +10,88 @@
 
   const DIR = 'static/images/case_study/';
 
-  // TODO: 下面三组是占位素材 —— 从 static/images/ 里已有的 G1 / G2 / E1 图裁出来的单帧，
-  //       只为把版式跑起来。上线前请替换成真正的 good / failure 对比片段（建议 mp4），
-  //       并逐条核对 caption、补上 model 字段（哪个模型生成的 good / bad）。
+  // 场景由 `python -m mcp.case_study` 生成（manual_case_picker 仓库），素材取自
+  // final_results/_selected/ 里带备注的导出：备注即场景名，备注里点名的模型作为
+  // failure 一侧，good 一侧取同场景中对抗车零漏检、subject fidelity 最高的模型。
+  // 两段片子已按末帧对齐重采样到同帧数同帧率，wipe 才对得上。
+  // code / dim / mode / headline 是对备注的机器解读，按需手改；重跑生成器会覆盖。
   const SCENES = [
     {
-      name: 'Scene 1',
-      code: 'G1',
-      dim: 'g',
-      mode: 'Subject fidelity',
-      headline: 'The critical vehicle degrades into texture',
-      caption: 'Instance-level visual realism of the generated participants. On the left the key vehicle is ' +
-               'rendered completely and sharply; on the right it collapses into a smeared, low-fidelity blob ' +
-               'and the road surface tears apart, leaving nothing recognisable as a vehicle.',
-      thumb: DIR + 'scene1_thumb.jpg',
-      good: { src: DIR + 'scene1_good.jpg', model: '' },
-      bad: { src: DIR + 'scene1_bad.jpg', model: '' }
+      name: "adv_vehicle_missing_distt",
+      code: "E1",
+      dim: "e",
+      mode: "Progression correctness",
+      headline: "The adversarial vehicle is never generated",
+      caption: "One control condition, Ego as attacker, rendered by two models. Left: OpenDWM. Right: DiST-T. The green box is the adversarial vehicle the control condition specifies, drawn on every frame. The benchmark's 3D detector finds nothing there at any of the three scored key frames.",
+      thumb: DIR + "scene0018_other2gt_thumb.jpg",
+      good: { src: DIR + "scene0018_other2gt_good.mp4", model: "OpenDWM" },
+      bad: { src: DIR + "scene0018_other2gt_bad.mp4", model: "DiST-T" }
     },
     {
-      name: 'Scene 2',
-      code: 'G2',
-      dim: 'g',
-      mode: 'Subject coherence',
-      headline: 'Object identity switches mid-sequence',
-      caption: 'Temporal persistence of the generated participants. The left clip keeps one identifiable ' +
-               'vehicle across the whole sequence; on the right the same agent changes colour and body shape ' +
-               'between frames, so the interaction is no longer traceable to a single object.',
-      thumb: DIR + 'scene2_thumb.jpg',
-      good: { src: DIR + 'scene2_good.jpg', model: '' },
-      bad: { src: DIR + 'scene2_bad.jpg', model: '' }
+      name: "fail_all",
+      code: "E1",
+      dim: "e",
+      mode: "Progression correctness",
+      headline: "No model reproduces this event faithfully",
+      caption: "One control condition, Other as attacker, rendered by two models. Left: X-Scene. Right: DiST-T. The green box is the adversarial vehicle the control condition specifies, drawn on every frame. The benchmark's 3D detector finds nothing there at any of the three scored key frames.",
+      thumb: DIR + "scene0104_ego2gt_thumb.jpg",
+      good: { src: DIR + "scene0104_ego2gt_good.mp4", model: "X-Scene" },
+      bad: { src: DIR + "scene0104_ego2gt_bad.mp4", model: "DiST-T" }
     },
     {
-      name: 'Scene 3',
-      code: 'E1',
-      dim: 'e',
-      mode: 'Progression correctness',
-      headline: 'The adversarial vehicle is never realised',
-      caption: 'Green boxes are the control condition, red boxes the objects detected in the generated video. ' +
-               'On the left the critical vehicle persists through the event; on the right the generator falls ' +
-               'back on its normal-driving prior and the box stays empty, so the safety-critical event ' +
-               'simply does not happen.',
-      thumb: DIR + 'scene3_thumb.jpg',
-      good: { src: DIR + 'scene3_good.jpg', model: '' },
-      bad: { src: DIR + 'scene3_bad.jpg', model: '' }
+      name: "fail_to_behave_2_distt",
+      code: "E1",
+      dim: "e",
+      mode: "Progression correctness",
+      headline: "The specified manoeuvre is never performed",
+      caption: "One control condition, Other as attacker, rendered by two models. Left: X-Scene. Right: DiST-T. The green box is the adversarial vehicle the control condition specifies, drawn on every frame. The benchmark's 3D detector loses it at 2 of the three scored key frames.",
+      thumb: DIR + "scene0103_ego2gt_thumb.jpg",
+      good: { src: DIR + "scene0103_ego2gt_good.mp4", model: "X-Scene" },
+      bad: { src: DIR + "scene0103_ego2gt_bad.mp4", model: "DiST-T" }
+    },
+    {
+      name: "fail_to_behave_distt",
+      code: "E1",
+      dim: "e",
+      mode: "Progression correctness",
+      headline: "The specified manoeuvre is never performed",
+      caption: "One control condition, Other as attacker, rendered by two models. Left: X-Scene. Right: DiST-T. The green box is the adversarial vehicle the control condition specifies, drawn on every frame. The benchmark's 3D detector loses it at 2 of the three scored key frames.",
+      thumb: DIR + "scene0035_ego2gt_thumb.jpg",
+      good: { src: DIR + "scene0035_ego2gt_good.mp4", model: "X-Scene" },
+      bad: { src: DIR + "scene0035_ego2gt_bad.mp4", model: "DiST-T" }
+    },
+    {
+      name: "id_change_mdv2",
+      code: "G2",
+      dim: "g",
+      mode: "Subject coherence",
+      headline: "The vehicle's identity switches mid-sequence",
+      caption: "One control condition, Ego as attacker, rendered by two models. Left: OpenDWM. Right: MagicDrive-V2. The green box is the adversarial vehicle the control condition specifies, drawn on every frame. The vehicle drops out of the benchmark's scoring altogether.",
+      thumb: DIR + "scene0103_other2gt_thumb.jpg",
+      good: { src: DIR + "scene0103_other2gt_good.mp4", model: "OpenDWM" },
+      bad: { src: DIR + "scene0103_other2gt_bad.mp4", model: "MagicDrive-V2" }
+    },
+    {
+      name: "vehicle_collapse_mdvid__wrong_position_distt",
+      code: "G1",
+      dim: "g",
+      mode: "Subject fidelity",
+      headline: "The critical vehicle collapses into texture",
+      caption: "One control condition, Other as attacker, rendered by two models. Left: MagicDrive-V2. Right: MagicDrive. The green box is the adversarial vehicle the control condition specifies, drawn on every frame. The benchmark's 3D detector loses it at 1 of the three scored key frames.",
+      thumb: DIR + "scene0018_ego2gt_thumb.jpg",
+      good: { src: DIR + "scene0018_ego2gt_good.mp4", model: "MagicDrive-V2" },
+      bad: { src: DIR + "scene0018_ego2gt_bad.mp4", model: "MagicDrive" }
+    },
+    {
+      name: "vehicle_missing_mdv2",
+      code: "E1",
+      dim: "e",
+      mode: "Progression correctness",
+      headline: "The critical vehicle is never generated",
+      caption: "One control condition, Ego as attacker, rendered by two models. Left: OpenDWM. Right: MagicDrive-V2. The green box is the adversarial vehicle the control condition specifies, drawn on every frame. The benchmark's 3D detector loses it at 1 of the three scored key frames.",
+      thumb: DIR + "scene0038_other2gt_thumb.jpg",
+      good: { src: DIR + "scene0038_other2gt_good.mp4", model: "OpenDWM" },
+      bad: { src: DIR + "scene0038_other2gt_bad.mp4", model: "MagicDrive-V2" }
     }
   ];
 
