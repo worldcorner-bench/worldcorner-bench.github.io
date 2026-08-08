@@ -63,6 +63,11 @@
     .bn { color: var(--wc-blue); font-weight: 700; }
     .br { color: var(--wc-red); font-weight: 700; }
     .bc { color: var(--cs-cyan); font-weight: 700; }
+    /* Bulma forces `.subtitle span, .title span { font-weight: inherit }`, which
+       outranks the single class above and flattens the wordmark inside any
+       Bulma title.  Two classes beat one class + one element. */
+    .title .bn, .title .br, .title .bc,
+    .subtitle .bn, .subtitle .br, .subtitle .bc { font-weight: 700; }
     .subtitle-venue {
       display: inline-block;
       margin-top: 0.75rem;
