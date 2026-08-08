@@ -25,7 +25,7 @@
   <script src="static/js/index.js?v=3"></script>
   <script src="static/js/results_data.js?v=3"></script>
   <script src="static/js/results_chart.js?v=6"></script>
-  <script src="static/js/case_study.js?v=2"></script>
+  <script src="static/js/case_study.js?v=4"></script>
 
   <style>
     :root {
@@ -335,29 +335,25 @@
     .cs-badge.is-hidden { opacity: 0; }
     .cs-badge .cs-dot { width: 8px; height: 8px; border-radius: 999px; background: #4ade80; }
     .cs-badge-bad .cs-dot { background: #f87171; }
-    .cs-badge-model { font-weight: 400; opacity: 0.72; margin-left: 0.1rem; }
     .cs-playbtn {
       position: absolute; top: 0.9rem; right: 0.9rem; width: 36px; height: 36px;
       border: none; border-radius: 999px; background: rgba(18,20,24,0.7); color: #fff;
       font-size: 0.8rem; cursor: pointer;
     }
     .cs-playbtn:hover { background: rgba(18,20,24,0.9); }
-    .cs-hint { font-size: 0.85rem; color: #9a9a9a; text-align: center; margin-top: 0.55rem; }
-    .cs-caption {
-      text-align: left; margin-top: 0.9rem; padding: 0.9rem 1.1rem;
-      background: #fafbfc; border: 1px solid #ececec; border-radius: 10px;
+    /* One subsection per failure mode: heading, its own player, its own scenes. */
+    .cs-section + .cs-section { margin-top: 2.4rem; }
+    .cs-section-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 1rem; flex-wrap: wrap; margin-bottom: 0.55rem;
     }
-    .cs-cap-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; }
-    .cs-chip {
-      display: inline-block; color: #fff; font-size: 0.78rem; font-weight: 700;
-      border-radius: 6px; padding: 0.08rem 0.45rem;
+    .cs-group-name {
+      font-size: 1.05rem; font-weight: 700; color: #363636; text-align: left;
     }
-    .cs-cap-mode { font-size: 0.85rem; color: #8a8a8a; }
-    .cs-cap-title { font-size: 1rem; font-weight: 700; color: #363636; }
-    .cs-cap-body { font-size: 0.9rem; color: #5a5a5a; margin: 0.45rem 0 0; text-align: justify; }
-    .cs-thumbs {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 0.8rem; margin-top: 1rem;
+    .cs-hint { font-size: 0.8rem; color: #9a9a9a; }
+    .cs-group-scenes {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 190px));
+      gap: 0.7rem; margin-top: 0.8rem;
     }
     .cs-thumb {
       border: 2px solid #e8e8e8; border-radius: 10px; background: #fff;
@@ -366,7 +362,6 @@
     }
     .cs-thumb img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
     .cs-thumb-name { font-size: 0.9rem; font-weight: 700; color: #4a4a4a; margin-top: 0.4rem; }
-    .cs-thumb-mode { font-size: 0.76rem; color: #a3a3a3; }
     .cs-thumb:hover { transform: translateY(-2px); border-color: #d2d2d2; box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
     .cs-thumb.is-active { border-color: var(--cs-cyan); box-shadow: 0 6px 18px rgba(0,134,180,0.18); }
     .cs-thumb.is-active .cs-thumb-name { color: var(--cs-cyan); }
@@ -738,18 +733,12 @@
         <div class="column is-full">
           <h2 class="title is-3">Case Study: Failure Modes</h2>
           <p class="subtitle is-6" style="max-width: 860px; margin: 0 auto 1.5rem;">
-            Representative failure modes on <span class="bn">Corner</span><span class="bc">Scenes</span>. Each scene pairs a
-            faithfully generated result with a failure produced under the same control condition &mdash;
-            <b>drag the handle</b> to wipe between them.
+            Representative failure modes on <span class="bn">Corner</span><span class="bc">Scenes</span>.
           </p>
 
           <div class="cs-wrap">
-            <div id="cs-stage" class="cs-stage"></div>
-            <p class="cs-hint">
-              <i class="fas fa-arrows-alt-h"></i>&nbsp; Drag the handle, or focus the frame and use &larr;/&rarr;
-            </p>
-            <div id="cs-caption" class="cs-caption"></div>
-            <div id="cs-thumbs" class="cs-thumbs"></div>
+            <!-- One player per failure mode; case_study.js builds them here. -->
+            <div id="cs-sections"></div>
             <p class="figure-caption has-text-centered" style="margin-top: 1rem;">
               Each pair is one control condition rendered by two models. To see
               <b>all seven models at once</b> on these and further cases, open the
