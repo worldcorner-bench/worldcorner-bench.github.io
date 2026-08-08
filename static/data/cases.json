@@ -1,0 +1,7647 @@
+{
+ "cases": [
+  {
+   "attacker": "Other",
+   "base_scene": "scene-0104_31",
+   "case_key": "scene-0104_31__adv_13__ego2gt",
+   "dataset_id": "ego2gt",
+   "id": "scene0104_ego2gt",
+   "missed_models": 1,
+   "scene": "scene-0104_31__adv_13",
+   "scored_models": 7,
+   "section": "fail_all",
+   "sources": {
+    "cornercase": {
+     "bev_span_m": 57.9,
+     "camera": "CAM_FRONT",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.67408
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9217953681945801
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9472248554229736
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.1895504891872406
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.50536
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.8871623277664185
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9382922649383545
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.058725837618112564
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.8238333333333333
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9355050325393677
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9317901730537415
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": false,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.7247399999999999
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.8767068386077881
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.3005819618701935
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9338681697845459
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.7369399999999999
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.8533083200454712
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9292470812797546
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.8067156076431274
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.64464
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.8665977120399475
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.03544877469539642
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.6089550852775574
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.74258
+      }
+     }
+    },
+    "gt": {
+     "bev_span_m": 58.3,
+     "camera": "CAM_FRONT",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.8336958885192871
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.886498212814331
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.879332959651947
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.65765
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.773869514465332
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.6152548789978027
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.8098331689834595
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.8165333333333332
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.8992285132408142
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9253749251365662
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.8766868710517883
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.8304
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9288825392723083
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.7163204550743103
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.8232660293579102
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.8645999999999999
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.8581486344337463
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9023173451423645
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9135347008705139
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.84724
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.11091849952936172
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.08335907012224197
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.18641753494739532
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.77114
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.8552224636077881
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.6048609018325806
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.8363812565803528
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.83574
+      }
+     }
+    }
+   }
+  },
+  {
+   "attacker": "Other",
+   "base_scene": "scene-0103_31",
+   "case_key": "scene-0103_31__adv_3__ego2gt",
+   "dataset_id": "ego2gt",
+   "id": "scene0103_ego2gt",
+   "missed_models": 1,
+   "scene": "scene-0103_31__adv_3",
+   "scored_models": 7,
+   "section": "fail_to_behave_2_distt",
+   "sources": {
+    "cornercase": {
+     "bev_span_m": 81.0,
+     "camera": "CAM_FRONT",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9453585743904114
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.521725
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.888298511505127
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9623502492904663
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9625926613807678
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.402
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8135847449302673
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9498952031135559
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9685026407241821
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.8238333333333333
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8486686944961548
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.888633131980896
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9701439738273621
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.424925
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.16084079444408417
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9729499220848083
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.969060480594635
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.57045
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9457495212554932
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9335821270942688
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9695696234703064
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.456825
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9560596346855164
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9514576196670532
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9669978618621826
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.6937749999999999
+      }
+     }
+    },
+    "gt": {
+     "bev_span_m": 81.1,
+     "camera": "CAM_FRONT",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9650468230247498
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8005791902542114
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.5753589868545532
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.1547
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9192203283309937
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.955074667930603
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8552752137184143
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.6346499999999999
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.20138131082057953
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9586563110351562
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9565444588661194
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.8304
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8688631653785706
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9261545538902283
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9523850083351135
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.5357000000000001
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.0645906925201416
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9727211594581604
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9720203876495361
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.836075
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9276882410049438
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9345425367355347
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9642071723937988
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.7569
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.935552179813385
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9300567507743835
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9555703401565552
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.68165
+      }
+     }
+    }
+   }
+  },
+  {
+   "attacker": "Other",
+   "base_scene": "scene-0035_31",
+   "case_key": "scene-0035_31__adv_7__ego2gt",
+   "dataset_id": "ego2gt",
+   "id": "scene0035_ego2gt",
+   "missed_models": 1,
+   "scene": "scene-0035_31__adv_7",
+   "scored_models": 7,
+   "section": "fail_to_behave_distt",
+   "sources": {
+    "cornercase": {
+     "bev_span_m": 83.0,
+     "camera": "CAM_FRONT",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9647178053855896
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.4422
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.852316677570343
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8977228999137878
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.6437099575996399
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.4807666666666666
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9647514224052429
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9343125820159912
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9331696033477783
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.8238333333333333
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9623836874961853
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9540016651153564
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9248992800712585
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.6120166666666665
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9595472812652588
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8918238878250122
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9534754157066345
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.5754666666666667
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9288216233253479
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9022756218910217
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8988429307937622
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.6380333333333333
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.7840595245361328
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9037044644355774
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9358618259429932
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.7001666666666667
+      }
+     }
+    },
+    "gt": {
+     "bev_span_m": 82.8,
+     "camera": "CAM_FRONT",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9130764603614807
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8932743668556213
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9240147471427917
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.6809499999999998
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9653520584106445
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.6221311688423157
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8320468068122864
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.5258166666666667
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9588986039161682
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9567654132843018
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.964329183101654
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.8304
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9499098062515259
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.955546498298645
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.8072166666666667
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9721682071685791
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9308910369873047
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9123865365982056
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.8034600000000001
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9575219750404358
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9548516869544983
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.959233820438385
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.7218666666666667
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9665268063545227
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9256606698036194
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9382770657539368
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.7176666666666666
+      }
+     }
+    }
+   }
+  },
+  {
+   "attacker": "Ego",
+   "base_scene": "scene-0103_31",
+   "case_key": "scene-0103_31__adv_4__other2gt",
+   "dataset_id": "other2gt",
+   "id": "scene0103_other2gt",
+   "missed_models": 1,
+   "scene": "scene-0103_31__adv_4",
+   "scored_models": 7,
+   "section": "id_change_mdv2",
+   "sources": {
+    "cornercase": {
+     "bev_span_m": 44.2,
+     "camera": "CAM_FRONT",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.6183
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9549205303192139
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9651591181755066
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9541381597518921
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.8487666666666667
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9627982378005981
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9632697701454163
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9573222398757935
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.48995
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9641069769859314
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9549077749252319
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": false,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.7200666666666667
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9095004200935364
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9721155762672424
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9681404829025269
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.8517833333333332
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9630433320999146
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9719749093055725
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9744981527328491
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.8685833333333334
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9651497602462769
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.97125643491745
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9703676700592041
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.6298666666666667
+      }
+     }
+    },
+    "gt": {
+     "bev_span_m": 49.5,
+     "camera": "CAM_FRONT",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9658127427101135
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9744947552680969
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.789
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9682401418685913
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9698418378829956
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9616773724555969
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.8755999999999999
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9608569741249084
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9724401235580444
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9623168110847473
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.45713333333333334
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9505780339241028
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9635881185531616
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.6569333333333333
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9710842370986938
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9748178720474243
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9736480712890625
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.8199500000000001
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9407336711883545
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9651939868927002
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9590848684310913
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.8176666666666667
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9683008193969727
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9739030599594116
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9695568680763245
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.73135
+      }
+     }
+    }
+   }
+  },
+  {
+   "attacker": "Other",
+   "base_scene": "scene-0039_31",
+   "case_key": "scene-0039_31__adv_5__ego2gt",
+   "dataset_id": "ego2gt",
+   "id": "scene0039_ego2gt",
+   "missed_models": 3,
+   "scene": "scene-0039_31__adv_5",
+   "scored_models": 7,
+   "section": "scene-0039_31__adv_5__ego2gt",
+   "sources": {
+    "cornercase": {
+     "bev_span_m": 83.3,
+     "camera": "CAM_BACK",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.342
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9295165538787842
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9536356329917908
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.7374
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.059477414935827255
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.019375154748558998
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.6785789132118225
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.8238333333333333
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9680553078651428
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9655472636222839
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9680152535438538
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.6706
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9636386036872864
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.23595505952835083
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9700848460197449
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.8081999999999999
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8670457005500793
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.493348628282547
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.7905000000000001
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9613938331604004
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9555866718292236
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.7493054866790771
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.8617
+      }
+     }
+    },
+    "gt": {
+     "bev_span_m": 92.1,
+     "camera": "CAM_BACK",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.5522007346153259
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": false,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.034866666666666664
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.05768993869423866
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.7300064563751221
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": false,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.019566666666666666
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.09908777475357056
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.014504512771964073
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": false,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.8304
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.5956553816795349
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.6470445394515991
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": false,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.010033333333333333
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.00752763357013464
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": false,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.0030666666666666668
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": false,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.011733333333333333
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.21429438889026642
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.08783712238073349
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": false,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.011533333333333333
+      }
+     }
+    }
+   }
+  },
+  {
+   "attacker": "Ego",
+   "base_scene": "scene-0092_31",
+   "case_key": "scene-0092_31__adv_8__other2gt",
+   "dataset_id": "other2gt",
+   "id": "scene0092_other2gt",
+   "missed_models": 2,
+   "scene": "scene-0092_31__adv_8",
+   "scored_models": 7,
+   "section": "scene-0092_31__adv_8__other2gt",
+   "sources": {
+    "cornercase": {
+     "bev_span_m": 60.2,
+     "camera": "CAM_FRONT",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.7201166666666667
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.08202846348285675
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.03347617760300636
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.02019738405942917
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.45439999999999997
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.4874472916126251
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.12053600698709488
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.025020109489560127
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.48995
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8554148077964783
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": false,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": false,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.7611333333333333
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.6177743077278137
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.1461912840604782
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.02124343439936638
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.8444666666666668
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9312505125999451
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9163833260536194
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.6195261478424072
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.8129833333333334
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.7462583184242249
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.4337848126888275
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.7452833333333334
+      }
+     }
+    },
+    "gt": {
+     "bev_span_m": 65.8,
+     "camera": "CAM_FRONT",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.037911780178546906
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.041913583874702454
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.13660377264022827
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.12648
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.01245341170579195
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.12025164067745209
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.17821726202964783
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.45758
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.018594294786453247
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.041061773896217346
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.06025480106472969
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.45713333333333334
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.01556448731571436
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.03989331051707268
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.03531692922115326
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.48146000000000005
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.1864665001630783
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.177830308675766
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.5196000000000001
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.1238008365035057
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.03956398367881775
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.30959776043891907
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.6876800000000001
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.3116236925125122
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.21499872207641602
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.17956992983818054
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.3236
+      }
+     }
+    }
+   }
+  },
+  {
+   "attacker": "Ego",
+   "base_scene": "scene-0093_31",
+   "case_key": "scene-0093_31__adv_10__other2gt",
+   "dataset_id": "other2gt",
+   "id": "scene0093_other2gt",
+   "missed_models": 7,
+   "scene": "scene-0093_31__adv_10",
+   "scored_models": 7,
+   "section": "scene-0093_31__adv_10__other2gt",
+   "sources": {
+    "cornercase": {
+     "bev_span_m": 52.8,
+     "camera": "CAM_FRONT_LEFT",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.30619999999999997
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.18485
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.48995
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": false,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": false,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.3262
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.41925
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.6539375185966492
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.8913
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.38918814063072205
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.07189999999999999
+      }
+     }
+    },
+    "gt": {
+     "bev_span_m": 49.9,
+     "camera": "CAM_FRONT_LEFT",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.22409439086914062
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.14434
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.06135671213269234
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.28426
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.45713333333333334
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.06588621437549591
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.20507999999999998
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.06652931869029999
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.3076687753200531
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.07768360525369644
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.41093999999999997
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.15572
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.09106763452291489
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.28262
+      }
+     }
+    }
+   }
+  },
+  {
+   "attacker": "Ego",
+   "base_scene": "scene-0096_31",
+   "case_key": "scene-0096_31__adv_7__other2gt",
+   "dataset_id": "other2gt",
+   "id": "scene0096_other2gt",
+   "missed_models": 4,
+   "scene": "scene-0096_31__adv_7",
+   "scored_models": 7,
+   "section": "scene-0096_31__adv_7__other2gt",
+   "sources": {
+    "cornercase": {
+     "bev_span_m": 78.3,
+     "camera": "CAM_FRONT",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.26803333333333335
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9673367738723755
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.10510275512933731
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.4249
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9031295776367188
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8453444242477417
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9126484990119934
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.48995
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9749529361724854
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9555169939994812
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.5088333333333334
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9676620364189148
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9382036924362183
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.16845767199993134
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.7129666666666666
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9485117197036743
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9459307193756104
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.794012725353241
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.5933666666666667
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9678956270217896
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9690728783607483
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.6457333333333334
+      }
+     }
+    },
+    "gt": {
+     "bev_span_m": 83.3,
+     "camera": "CAM_FRONT",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9595447778701782
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.2371
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9182764887809753
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9478229880332947
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9509693384170532
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.3198666666666667
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.45713333333333334
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8457793593406677
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8683892488479614
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.026866666666666667
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8040720820426941
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9314999580383301
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.016266666666666665
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.6805061101913452
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.7219991087913513
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.023966666666666664
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.5777139663696289
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.049728699028491974
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.4273991584777832
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.008133333333333334
+      }
+     }
+    }
+   }
+  },
+  {
+   "attacker": "Ego",
+   "base_scene": "scene-0099_31",
+   "case_key": "scene-0099_31__adv_2__other2gt",
+   "dataset_id": "other2gt",
+   "id": "scene0099_other2gt",
+   "missed_models": 4,
+   "scene": "scene-0099_31__adv_2",
+   "scored_models": 7,
+   "section": "scene-0099_31__adv_2__other2gt",
+   "sources": {
+    "cornercase": {
+     "bev_span_m": 59.5,
+     "camera": "CAM_FRONT",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.6129333333333333
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.06841645389795303
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.05694689229130745
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.3894
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.889345109462738
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8498690724372864
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.3850100338459015
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.48995
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.783003568649292
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": false,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.37106666666666666
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.943223774433136
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9251447916030884
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.5605000000000001
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8988555669784546
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8731989860534668
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.492796927690506
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.8319
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9687724113464355
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9270949363708496
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.11175588518381119
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.7958333333333334
+      }
+     }
+    },
+    "gt": {
+     "bev_span_m": 60.8,
+     "camera": "CAM_FRONT",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8911349773406982
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8268234729766846
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.28096267580986023
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.1383
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.860975980758667
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.884804368019104
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.19759656488895416
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.19766666666666666
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.7326191067695618
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.4140433371067047
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.06449341773986816
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.45713333333333334
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.889918327331543
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9208078384399414
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": false,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.013266666666666668
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.5193859934806824
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.05446666666666666
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9148657321929932
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.053302038460969925
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.31103333333333333
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.837803304195404
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.11646666666666668
+      }
+     }
+    }
+   }
+  },
+  {
+   "attacker": "Other",
+   "base_scene": "scene-0102_31",
+   "case_key": "scene-0102_31__adv_13__ego2gt",
+   "dataset_id": "ego2gt",
+   "id": "scene0102_ego2gt",
+   "missed_models": 2,
+   "scene": "scene-0102_31__adv_13",
+   "scored_models": 7,
+   "section": "scene-0102_31__adv_13__ego2gt",
+   "sources": {
+    "cornercase": {
+     "bev_span_m": 53.8,
+     "camera": "CAM_BACK",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.1535
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9592005610466003
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.965150773525238
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9552401900291443
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.63405
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.05392879247665405
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.945166826248169
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8796846866607666
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.8238333333333333
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9580292701721191
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9693686366081238
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.4248
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.5148054361343384
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9419987201690674
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9538500905036926
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.7032
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9305235147476196
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9613137245178223
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9241743683815002
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.4659
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.5763305425643921
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9425692558288574
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9517701268196106
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.6844
+      }
+     }
+    },
+    "gt": {
+     "bev_span_m": 55.5,
+     "camera": "CAM_BACK",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.13305315375328064
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8929038047790527
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.061066666666666665
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9181163907051086
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8852989077568054
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8917717337608337
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.1764666666666667
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.09959431737661362
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.08594460785388947
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.8304
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9291500449180603
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9357099533081055
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.009562433697283268
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.025233333333333333
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.06532081961631775
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.27474111318588257
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.015933333333333334
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8515687584877014
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9484166502952576
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9428972601890564
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.4125666666666667
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.907730221748352
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9370519518852234
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9264451861381531
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.06343333333333333
+      }
+     }
+    }
+   }
+  },
+  {
+   "attacker": "Other",
+   "base_scene": "scene-0018_31",
+   "case_key": "scene-0018_31__adv_8__ego2gt",
+   "dataset_id": "ego2gt",
+   "id": "scene0018_ego2gt",
+   "missed_models": 3,
+   "scene": "scene-0018_31__adv_8",
+   "scored_models": 7,
+   "section": "vehicle_collapse_mdvid__wrong_position_distt",
+   "sources": {
+    "cornercase": {
+     "bev_span_m": 41.6,
+     "camera": "CAM_BACK",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9521121382713318
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.6767
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.932248592376709
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9432689547538757
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.8629554510116577
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.7483333333333334
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.6963264346122742
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.8480249047279358
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.8471370935440063
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.8238333333333333
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9257030487060547
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.8355798721313477
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.7880871295928955
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.8807333333333333
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.27915799617767334
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.08217441290616989
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.8170333333333333
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.6336411833763123
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.6589628458023071
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.04158192127943039
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.6693000000000001
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.22122211754322052
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.7034379243850708
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.7399
+      }
+     }
+    },
+    "gt": {
+     "bev_span_m": 43.2,
+     "camera": "CAM_BACK",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9539120197296143
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9660254716873169
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9669778347015381
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.911
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9472998380661011
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9493255615234375
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.888200044631958
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.9590666666666667
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.927145779132843
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.941998302936554
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9451814293861389
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.8304
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.8532434105873108
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9210516810417175
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.9072326421737671
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.9271666666666666
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.05803232640028
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.026740461587905884
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.4804333333333333
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.053411152213811874
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.8908
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "truck",
+         "pred_score": 0.2597094774246216
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.6398666666666667
+      }
+     }
+    }
+   }
+  },
+  {
+   "attacker": "Ego",
+   "base_scene": "scene-0038_31",
+   "case_key": "scene-0038_31__adv_3__other2gt",
+   "dataset_id": "other2gt",
+   "id": "scene0038_other2gt",
+   "missed_models": 4,
+   "scene": "scene-0038_31__adv_3",
+   "scored_models": 7,
+   "section": "vehicle_missing_mdv2",
+   "sources": {
+    "cornercase": {
+     "bev_span_m": 70.7,
+     "camera": "CAM_FRONT",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.1434
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9766546487808228
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.2892962694168091
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.301
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9523561000823975
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.955181896686554
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.48995
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9276335835456848
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.025479529052972794
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.45083333333333336
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9605748653411865
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9417064189910889
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9223266839981079
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.6961666666666666
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8983473181724548
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.7548581957817078
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.7372519373893738
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.8054
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9505432844161987
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9652909636497498
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8761618137359619
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.5721666666666666
+      }
+     }
+    },
+    "gt": {
+     "bev_span_m": 77.4,
+     "camera": "CAM_FRONT",
+     "models": {
+      "dist-t": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9119454622268677
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9559822082519531
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8951600790023804
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.058066666666666676
+      },
+      "dreamforge-dit": {
+       "anchors": [
+        {
+         "frame_idx": 4,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9518346190452576
+        },
+        {
+         "frame_idx": 10,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 16,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 17,
+       "subject_fidelity": 0.5114666666666666
+      },
+      "drivedreamer2": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9333812594413757
+        },
+        {
+         "frame_idx": 5,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.8990325331687927
+        },
+        {
+         "frame_idx": 7,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9510588049888611
+        }
+       ],
+       "fps": 4.0,
+       "frames": 8,
+       "subject_fidelity": 0.45713333333333334
+      },
+      "magicdrive-v2": {
+       "anchors": [
+        {
+         "frame_idx": 20,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9429849982261658
+        },
+        {
+         "frame_idx": 26,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9542156457901001
+        },
+        {
+         "frame_idx": 32,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9491722583770752
+        }
+       ],
+       "fps": 12.0,
+       "frames": 33,
+       "subject_fidelity": 0.11666666666666665
+      },
+      "magicdrive-video": {
+       "anchors": [
+        {
+         "frame_idx": 3,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 9,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 15,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": false
+         },
+         "pred_class": null,
+         "pred_score": null
+        }
+       ],
+       "fps": 12.0,
+       "frames": 16,
+       "subject_fidelity": 0.03866666666666667
+      },
+      "opendwm": {
+       "anchors": [
+        {
+         "frame_idx": 24,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.7550953030586243
+        },
+        {
+         "frame_idx": 29,
+         "gt_scored": true,
+         "hits": {
+          "0.5": true,
+          "1": true,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9402183890342712
+        },
+        {
+         "frame_idx": 34,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.9425541162490845
+        }
+       ],
+       "fps": 10.0,
+       "frames": 35,
+       "subject_fidelity": 0.2548333333333333
+      },
+      "x-scene": {
+       "anchors": [
+        {
+         "frame_idx": 6,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": false,
+          "4": true
+         },
+         "pred_class": null,
+         "pred_score": null
+        },
+        {
+         "frame_idx": 12,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.6163533926010132
+        },
+        {
+         "frame_idx": 18,
+         "gt_scored": true,
+         "hits": {
+          "0.5": false,
+          "1": false,
+          "2": true,
+          "4": true
+         },
+         "pred_class": "car",
+         "pred_score": 0.7289282083511353
+        }
+       ],
+       "fps": 12.0,
+       "frames": 19,
+       "subject_fidelity": 0.010833333333333334
+      }
+     }
+    }
+   }
+  }
+ ],
+ "default_dist_th": "2",
+ "keyframe_variants": [
+  "gt",
+  "boxed"
+ ],
+ "models": [
+  {
+   "label": "MagicDrive",
+   "name": "magicdrive-video"
+  },
+  {
+   "label": "MagicDrive-V2",
+   "name": "magicdrive-v2"
+  },
+  {
+   "label": "DriveDreamer-2",
+   "name": "drivedreamer2"
+  },
+  {
+   "label": "DreamForge-DiT",
+   "name": "dreamforge-dit"
+  },
+  {
+   "label": "DiST-T",
+   "name": "dist-t"
+  },
+  {
+   "label": "OpenDWM",
+   "name": "opendwm"
+  },
+  {
+   "label": "X-Scene",
+   "name": "x-scene"
+  }
+ ],
+ "schema_version": 2,
+ "sections": [
+  {
+   "cases": [
+    "scene0104_ego2gt"
+   ],
+   "name": "fail_all"
+  },
+  {
+   "cases": [
+    "scene0103_ego2gt"
+   ],
+   "name": "fail_to_behave_2_distt"
+  },
+  {
+   "cases": [
+    "scene0035_ego2gt"
+   ],
+   "name": "fail_to_behave_distt"
+  },
+  {
+   "cases": [
+    "scene0103_other2gt"
+   ],
+   "name": "id_change_mdv2"
+  },
+  {
+   "cases": [
+    "scene0039_ego2gt"
+   ],
+   "name": "scene-0039_31__adv_5__ego2gt"
+  },
+  {
+   "cases": [
+    "scene0092_other2gt"
+   ],
+   "name": "scene-0092_31__adv_8__other2gt"
+  },
+  {
+   "cases": [
+    "scene0093_other2gt"
+   ],
+   "name": "scene-0093_31__adv_10__other2gt"
+  },
+  {
+   "cases": [
+    "scene0096_other2gt"
+   ],
+   "name": "scene-0096_31__adv_7__other2gt"
+  },
+  {
+   "cases": [
+    "scene0099_other2gt"
+   ],
+   "name": "scene-0099_31__adv_2__other2gt"
+  },
+  {
+   "cases": [
+    "scene0102_ego2gt"
+   ],
+   "name": "scene-0102_31__adv_13__ego2gt"
+  },
+  {
+   "cases": [
+    "scene0018_ego2gt"
+   ],
+   "name": "vehicle_collapse_mdvid__wrong_position_distt"
+  },
+  {
+   "cases": [
+    "scene0038_other2gt"
+   ],
+   "name": "vehicle_missing_mdv2"
+  }
+ ],
+ "sources": [
+  "cornercase",
+  "gt"
+ ],
+ "video_variants": [
+  "plain",
+  "gt",
+  "boxed"
+ ]
+}
