@@ -1,0 +1,291 @@
+// WorldCorner case study — draggable good-vs-failure comparison viewer.
+// Plain JS, no dependencies. Renders into #cs-stage / #cs-caption / #cs-thumbs.
+//
+// 换素材只需要改下面的 SCENES：每个场景给一张缩略图 + 一个 good / 一个 bad。
+// 路径以 .mp4 / .webm / .mov 结尾时自动按循环静音视频渲染，其它按静态图渲染，
+// 两者可以随时互换，不用动下面的代码。视频建议同长度、同起止时刻，便于对齐。
+
+(function () {
+  'use strict';
+
+  const DIR = 'static/images/case_study/';
+
+  // TODO: 下面三组是占位素材 —— 从 static/images/ 里已有的 G1 / G2 / E1 图裁出来的单帧，
+  //       只为把版式跑起来。上线前请替换成真正的 good / failure 对比片段（建议 mp4），
+  //       并逐条核对 caption、补上 model 字段（哪个模型生成的 good / bad）。
+  const SCENES = [
+    {
+      name: 'Scene 1',
+      code: 'G1',
+      dim: 'g',
+      mode: 'Subject fidelity',
+      headline: 'The critical vehicle degrades into texture',
+      caption: 'Instance-level visual realism of the generated participants. On the left the key vehicle is ' +
+               'rendered completely and sharply; on the right it collapses into a smeared, low-fidelity blob ' +
+               'and the road surface tears apart, leaving nothing recognisable as a vehicle.',
+      thumb: DIR + 'scene1_thumb.jpg',
+      good: { src: DIR + 'scene1_good.jpg', model: '' },
+      bad: { src: DIR + 'scene1_bad.jpg', model: '' }
+    },
+    {
+      name: 'Scene 2',
+      code: 'G2',
+      dim: 'g',
+      mode: 'Subject coherence',
+      headline: 'Object identity switches mid-sequence',
+      caption: 'Temporal persistence of the generated participants. The left clip keeps one identifiable ' +
+               'vehicle across the whole sequence; on the right the same agent changes colour and body shape ' +
+               'between frames, so the interaction is no longer traceable to a single object.',
+      thumb: DIR + 'scene2_thumb.jpg',
+      good: { src: DIR + 'scene2_good.jpg', model: '' },
+      bad: { src: DIR + 'scene2_bad.jpg', model: '' }
+    },
+    {
+      name: 'Scene 3',
+      code: 'E1',
+      dim: 'e',
+      mode: 'Progression correctness',
+      headline: 'The adversarial vehicle is never realised',
+      caption: 'Green boxes are the control condition, red boxes the objects detected in the generated video. ' +
+               'On the left the critical vehicle persists through the event; on the right the generator falls ' +
+               'back on its normal-driving prior and the box stays empty, so the safety-critical event ' +
+               'simply does not happen.',
+      thumb: DIR + 'scene3_thumb.jpg',
+      good: { src: DIR + 'scene3_good.jpg', model: '' },
+      bad: { src: DIR + 'scene3_bad.jpg', model: '' }
+    }
+  ];
+
+  const DIM_COLOR = { g: '--wc-g', c: '--wc-c', e: '--wc-e', u: '--wc-u' };
+
+  const state = { index: 0, split: 50, dragging: false, paused: false };
+  let stage = null;      // #cs-stage
+  let clips = [];        // the <video> elements of the active scene, for playback sync
+
+  const isVideo = src => /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(src);
+
+  function media(spec, alt) {
+    let node;
+    if (isVideo(spec.src)) {
+      node = document.createElement('video');
+      node.muted = true;
+      node.loop = true;
+      node.autoplay = true;
+      node.playsInline = true;
+      node.preload = 'auto';
+      node.setAttribute('muted', '');
+      node.setAttribute('playsinline', '');
+      if (spec.poster) node.poster = spec.poster;
+      clips.push(node);
+    } else {
+      node = document.createElement('img');
+      node.alt = alt;
+      node.loading = 'lazy';
+    }
+    // Missing file: keep the layout and say which path is absent instead of showing a broken icon.
+    node.onerror = function () {
+      const layer = node.parentElement;
+      if (!layer) return;
+      layer.classList.add('is-missing');
+      layer.innerHTML = '<div class="cs-missing"><i class="fas fa-image"></i><span>' + spec.src + '</span></div>';
+    };
+    node.src = spec.src;
+    return node;
+  }
+
+  function layer(cls, spec, alt) {
+    const div = document.createElement('div');
+    div.className = 'cs-layer ' + cls;
+    div.appendChild(media(spec, alt));
+    return div;
+  }
+
+  function badge(cls, text, model) {
+    const div = document.createElement('div');
+    div.className = 'cs-badge ' + cls;
+    div.innerHTML = '<span class="cs-dot"></span>' + text +
+      (model ? '<span class="cs-badge-model">' + model + '</span>' : '');
+    return div;
+  }
+
+  // ---------------- playback ----------------
+
+  // The two clips are independent <video> elements; nudge the follower back whenever it drifts.
+  function syncClips() {
+    if (clips.length < 2) return;
+    const lead = clips[0];
+    lead.addEventListener('timeupdate', function () {
+      for (let i = 1; i < clips.length; i++) {
+        if (Math.abs(clips[i].currentTime - lead.currentTime) > 0.15) {
+          clips[i].currentTime = lead.currentTime;
+        }
+      }
+    });
+  }
+
+  function playAll() {
+    clips.forEach(v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+  }
+
+  function pauseAll() {
+    clips.forEach(v => v.pause());
+  }
+
+  function setPaused(paused) {
+    state.paused = paused;
+    if (paused) pauseAll(); else playAll();
+    const btn = stage.querySelector('.cs-playbtn');
+    if (btn) {
+      btn.innerHTML = '<i class="fas ' + (paused ? 'fa-play' : 'fa-pause') + '"></i>';
+      btn.setAttribute('aria-label', paused ? 'Play both clips' : 'Pause both clips');
+    }
+  }
+
+  // ---------------- the wipe ----------------
+
+  function setSplit(pct) {
+    state.split = Math.max(0, Math.min(100, pct));
+    stage.style.setProperty('--cs-split', state.split + '%');
+    stage.setAttribute('aria-valuenow', Math.round(state.split));
+    // Fade each label out once the wipe has all but swallowed its side.
+    stage.querySelector('.cs-badge-good').classList.toggle('is-hidden', state.split < 14);
+    stage.querySelector('.cs-badge-bad').classList.toggle('is-hidden', state.split > 86);
+  }
+
+  function splitFromEvent(ev) {
+    const r = stage.getBoundingClientRect();
+    return ((ev.clientX - r.left) / r.width) * 100;
+  }
+
+  function bindDrag() {
+    const start = function (ev) {
+      state.dragging = true;
+      stage.classList.add('is-dragging');
+      try { stage.setPointerCapture(ev.pointerId); } catch (e) { /* capture is a nicety */ }
+      setSplit(splitFromEvent(ev));
+      ev.preventDefault();
+    };
+    const move = function (ev) {
+      if (!state.dragging) return;
+      setSplit(splitFromEvent(ev));
+    };
+    const end = function (ev) {
+      if (!state.dragging) return;
+      state.dragging = false;
+      stage.classList.remove('is-dragging');
+      try { stage.releasePointerCapture(ev.pointerId); } catch (e) { /* never captured */ }
+    };
+    stage.addEventListener('pointerdown', start);
+    stage.addEventListener('pointermove', move);
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+
+    stage.addEventListener('keydown', function (ev) {
+      const step = ev.shiftKey ? 10 : 2;
+      if (ev.key === 'ArrowLeft') setSplit(state.split - step);
+      else if (ev.key === 'ArrowRight') setSplit(state.split + step);
+      else if (ev.key === 'Home') setSplit(0);
+      else if (ev.key === 'End') setSplit(100);
+      else return;
+      ev.preventDefault();
+    });
+  }
+
+  // ---------------- rendering ----------------
+
+  function renderStage() {
+    const s = SCENES[state.index];
+    clips = [];
+    stage.innerHTML = '';
+    stage.setAttribute('role', 'slider');
+    stage.setAttribute('tabindex', '0');
+    stage.setAttribute('aria-valuemin', '0');
+    stage.setAttribute('aria-valuemax', '100');
+    stage.setAttribute('aria-label', s.name + ': drag to wipe between the good case and the failure case');
+
+    stage.appendChild(layer('cs-layer-good', s.good, s.name + ' — good case'));
+    stage.appendChild(layer('cs-layer-bad', s.bad, s.name + ' — failure case'));
+    stage.appendChild(badge('cs-badge-good', 'Good Case', s.good.model));
+    stage.appendChild(badge('cs-badge-bad', 'Failure Case', s.bad.model));
+
+    const divider = document.createElement('div');
+    divider.className = 'cs-divider';
+    divider.innerHTML = '<span class="cs-handle" aria-hidden="true">' +
+      '<i class="fas fa-chevron-left"></i><i class="fas fa-chevron-right"></i></span>';
+    stage.appendChild(divider);
+
+    if (clips.length) {
+      const btn = document.createElement('button');
+      btn.className = 'cs-playbtn';
+      btn.type = 'button';
+      // The button sits inside the drag surface, so keep its clicks to itself.
+      btn.addEventListener('pointerdown', ev => ev.stopPropagation());
+      btn.addEventListener('click', () => setPaused(!state.paused));
+      stage.appendChild(btn);
+      syncClips();
+      setPaused(state.paused);
+    }
+
+    setSplit(state.split);
+  }
+
+  function renderCaption() {
+    const s = SCENES[state.index];
+    const color = 'var(' + (DIM_COLOR[s.dim] || '--wc-blue') + ')';
+    document.getElementById('cs-caption').innerHTML =
+      '<div class="cs-cap-head">' +
+        '<span class="cs-chip" style="background:' + color + '">' + s.code + '</span>' +
+        '<span class="cs-cap-mode">' + s.mode + '</span>' +
+        '<span class="cs-cap-title">' + s.headline + '</span>' +
+      '</div>' +
+      '<p class="cs-cap-body">' + s.caption + '</p>';
+  }
+
+  function renderThumbs() {
+    const wrap = document.getElementById('cs-thumbs');
+    wrap.innerHTML = '';
+    SCENES.forEach(function (s, i) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cs-thumb' + (i === state.index ? ' is-active' : '');
+      btn.setAttribute('aria-pressed', i === state.index ? 'true' : 'false');
+      btn.innerHTML =
+        '<img src="' + s.thumb + '" alt="' + s.name + ' thumbnail" loading="lazy" ' +
+             'onerror="this.style.visibility=\'hidden\'">' +
+        '<div class="cs-thumb-name">' + s.name + '</div>' +
+        '<div class="cs-thumb-mode">' + s.code + ' · ' + s.mode + '</div>';
+      btn.onclick = function () { select(i); };
+      wrap.appendChild(btn);
+    });
+  }
+
+  function select(i) {
+    if (i === state.index) return;
+    state.index = i;
+    // Recenter: carrying a wipe parked at 0/100% into a new scene would hide one of its two clips.
+    state.split = 50;
+    renderStage();
+    renderCaption();
+    renderThumbs();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    stage = document.getElementById('cs-stage');
+    if (!stage || !SCENES.length) return;
+
+    renderStage();
+    renderCaption();
+    renderThumbs();
+    bindDrag();
+
+    // Don't burn cycles decoding video that is scrolled off-screen.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (state.paused) return;
+          if (e.isIntersecting) playAll(); else pauseAll();
+        });
+      }, { threshold: 0.15 }).observe(stage);
+    }
+  });
+})();

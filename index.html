@@ -25,6 +25,7 @@
   <script src="static/js/index.js?v=3"></script>
   <script src="static/js/results_data.js?v=3"></script>
   <script src="static/js/results_chart.js?v=6"></script>
+  <script src="static/js/case_study.js?v=1"></script>
 
   <style>
     :root {
@@ -257,6 +258,90 @@
       display: block; width: 100%; max-width: 940px; margin: 0 auto 0.45rem;
       border: 1px solid #ececec; border-radius: 6px;
     }
+    /* Case study: two clips stacked in one frame, wiped apart by a draggable handle */
+    .cs-wrap { max-width: 1000px; margin: 0 auto; }
+    .cs-stage {
+      --cs-split: 50%;
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      border-radius: 12px; overflow: hidden; background: #14161a;
+      border: 1px solid #e4e4e4; box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+      cursor: ew-resize; user-select: none; touch-action: pan-y;
+    }
+    .cs-stage:focus-visible { outline: 3px solid var(--cs-cyan); outline-offset: 3px; }
+    .cs-layer { position: absolute; inset: 0; }
+    .cs-layer img, .cs-layer video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    /* The failure clip sits on top and is revealed from the split point rightwards */
+    .cs-layer-bad { clip-path: inset(0 0 0 var(--cs-split)); }
+    .cs-layer.is-missing { display: flex; align-items: center; justify-content: center; background: #22262c; }
+    .cs-missing {
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: #8d939c; font-size: 0.8rem; text-align: center; padding: 1rem; word-break: break-all;
+    }
+    .cs-missing i { font-size: 1.6rem; }
+    .cs-divider {
+      position: absolute; top: 0; bottom: 0; left: var(--cs-split);
+      width: 2px; margin-left: -1px; background: rgba(255,255,255,0.92);
+      box-shadow: 0 0 8px rgba(0,0,0,0.45); pointer-events: none;
+    }
+    .cs-handle {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 46px; height: 46px; border-radius: 999px;
+      background: rgba(255,255,255,0.96); box-shadow: 0 3px 12px rgba(0,0,0,0.35);
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      color: #4a4a4a; font-size: 0.78rem;
+    }
+    .cs-stage.is-dragging .cs-handle { transform: translate(-50%, -50%) scale(1.06); }
+    .cs-badge {
+      position: absolute; bottom: 1rem; display: flex; align-items: center; gap: 0.45rem;
+      padding: 0.35rem 0.85rem; border-radius: 999px;
+      background: rgba(18,20,24,0.74); color: #fff; font-size: 0.85rem; font-weight: 600;
+      transition: opacity 0.18s; pointer-events: none;
+    }
+    .cs-badge-good { left: 1rem; }
+    .cs-badge-bad { right: 1rem; }
+    .cs-badge.is-hidden { opacity: 0; }
+    .cs-badge .cs-dot { width: 8px; height: 8px; border-radius: 999px; background: #4ade80; }
+    .cs-badge-bad .cs-dot { background: #f87171; }
+    .cs-badge-model { font-weight: 400; opacity: 0.72; margin-left: 0.1rem; }
+    .cs-playbtn {
+      position: absolute; top: 0.9rem; right: 0.9rem; width: 36px; height: 36px;
+      border: none; border-radius: 999px; background: rgba(18,20,24,0.7); color: #fff;
+      font-size: 0.8rem; cursor: pointer;
+    }
+    .cs-playbtn:hover { background: rgba(18,20,24,0.9); }
+    .cs-hint { font-size: 0.85rem; color: #9a9a9a; text-align: center; margin-top: 0.55rem; }
+    .cs-caption {
+      text-align: left; margin-top: 0.9rem; padding: 0.9rem 1.1rem;
+      background: #fafbfc; border: 1px solid #ececec; border-radius: 10px;
+    }
+    .cs-cap-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; }
+    .cs-chip {
+      display: inline-block; color: #fff; font-size: 0.78rem; font-weight: 700;
+      border-radius: 6px; padding: 0.08rem 0.45rem;
+    }
+    .cs-cap-mode { font-size: 0.85rem; color: #8a8a8a; }
+    .cs-cap-title { font-size: 1rem; font-weight: 700; color: #363636; }
+    .cs-cap-body { font-size: 0.9rem; color: #5a5a5a; margin: 0.45rem 0 0; text-align: justify; }
+    .cs-thumbs {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.8rem; margin-top: 1rem;
+    }
+    .cs-thumb {
+      border: 2px solid #e8e8e8; border-radius: 10px; background: #fff;
+      padding: 0.4rem 0.4rem 0.55rem; cursor: pointer; text-align: left;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .cs-thumb img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+    .cs-thumb-name { font-size: 0.9rem; font-weight: 700; color: #4a4a4a; margin-top: 0.4rem; }
+    .cs-thumb-mode { font-size: 0.76rem; color: #a3a3a3; }
+    .cs-thumb:hover { transform: translateY(-2px); border-color: #d2d2d2; box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+    .cs-thumb.is-active { border-color: var(--cs-cyan); box-shadow: 0 6px 18px rgba(0,134,180,0.18); }
+    .cs-thumb.is-active .cs-thumb-name { color: var(--cs-cyan); }
+    @media (prefers-reduced-motion: reduce) {
+      .cs-thumb, .cs-badge { transition: none; }
+      .cs-thumb:hover { transform: none; }
+    }
+
     .bibtex-wrapper { position: relative; }
     .copy-bibtex-btn {
       position: absolute; top: 0.6rem; right: 0.6rem;
@@ -588,6 +673,36 @@
       </div>
     </div>
   </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ================= Case Study =================
+       Scenes, captions and media paths all live in static/js/case_study.js. -->
+  <section class="section" id="case-study">
+    <div class="container wc-narrow">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">Case Study: Failure Modes</h2>
+          <p class="subtitle is-6" style="max-width: 860px; margin: 0 auto 1.5rem;">
+            Representative failure modes on <span class="bn">Corner</span><span class="bc">Scenes</span>. Each scene pairs a
+            faithfully generated result with a failure produced under the same control condition &mdash;
+            <b>drag the handle</b> to wipe between them.
+          </p>
+
+          <div class="cs-wrap">
+            <div id="cs-stage" class="cs-stage"></div>
+            <p class="cs-hint">
+              <i class="fas fa-arrows-alt-h"></i>&nbsp; Drag the handle, or focus the frame and use &larr;/&rarr;
+            </p>
+            <div id="cs-caption" class="cs-caption"></div>
+            <div id="cs-thumbs" class="cs-thumbs"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
 
   <!-- ================= Key Takeaways ================= -->
   <section class="section">
