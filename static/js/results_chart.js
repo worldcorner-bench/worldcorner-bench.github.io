@@ -328,49 +328,67 @@
   }
 
   // ---------------- qualitative examples ----------------
-  // Per-metric representative cases; c3_1/c3_2 share the 3D-alignment pair.
-  const IMG = 'static/images/';
+  // The representative cases of the supplementary material, per metric (c3_1/c3_2 share one set).
+  // Images are copied in by scripts/import_paper_figures.py; headings, labels and legends follow the
+  // captions and legends of the supplementary material.
+  const EX = 'static/images/examples/';
+  const LEGEND = {
+    overlay: 'Camera overlay &mdash; <span class="lg lg-gt"></span>ground-truth box &middot; <span class="lg lg-det"></span>detection.',
+    bev: 'Camera overlay &mdash; <span class="lg lg-gt"></span>ground-truth box &middot; <span class="lg lg-det"></span>detection. ' +
+         'BEV &mdash; <span class="lg lg-ego"></span>ego vehicle &middot; <span class="lg lg-adv"></span>adversarial vehicle.',
+    full: 'Camera and BEV &mdash; <span class="lg lg-gt"></span>ground-truth box &middot; <span class="lg lg-det"></span>detection &middot; ' +
+          '<span class="lg lg-hal"></span>hallucinated object. BEV &mdash; <span class="lg lg-ego"></span>ego vehicle &middot; ' +
+          '<span class="lg lg-adv"></span>adversarial vehicle.',
+    ads: 'Vehicles &mdash; <span class="lg lg-adsego"></span>ego &middot; <span class="lg lg-adsadv"></span>adversarial. ' +
+         'Trajectories &mdash; <span class="lg lg-line lg-plan"></span>ADS-planned &middot; <span class="lg lg-line lg-preset"></span>preset.'
+  };
+  const set = (dir, files) => files.map(f => typeof f === 'string' ? { img: EX + dir + '/' + f } : Object.assign({}, f, { img: EX + dir + '/' + f.img }));
   const EXAMPLES = {
-    g1: { items: [
-      { img: IMG + 'case_g1_good.png', good: true,  label: 'The key vehicle is rendered completely and sharply' },
-      { img: IMG + 'case_g1_bad.png',  good: false, label: 'The key vehicle is rendered with low quality' } ] },
-    g2: { items: [
-      { img: IMG + 'case_g2_good.png', good: true,  label: 'The same identifiable vehicle persists across key moments' },
-      { img: IMG + 'case_g2_bad.png',  good: false, label: 'The vehicle identity switches across frames' } ] },
-    g3: { items: [
-      { img: IMG + 'case_g3_good.png', good: true,  label: 'Low depth discrepancy: stable depth structure across the key frames' },
-      { img: IMG + 'case_g3_bad.png',  good: false, label: 'High depth discrepancy: scene geometry drifts across the key frames' } ],
-      note: 'Estimated depth maps of one camera view at three key frames.' },
-    g4: { items: [
-      { img: IMG + 'case_g4_good.png', good: true,  label: 'High semantic consistency: stable segmentation across the key frames' },
-      { img: IMG + 'case_g4_bad.png',  good: false, label: 'Low semantic consistency: semantic structures flicker and mutate' } ],
-      note: 'Segmentation masks of one camera view at three key frames.' },
-    c1: { items: [
-      { img: IMG + 'case_c1_good.png', good: true,  label: 'Predicted BEV map matches the conditioned road layout' },
-      { img: IMG + 'case_c1_bad.png',  good: false, label: 'Predicted BEV map deviates from the conditioned layout' } ],
-      note: 'Each example &mdash; top: map condition &middot; bottom: BEV map predicted from the generated video.' },
-    c2: { items: [
-      { img: IMG + 'case_2d_good.png', good: true,  label: 'Controlled vehicle realized at the specified 2D location' },
-      { img: IMG + 'case_2d_bad.png',  good: false, label: '2D alignment failure: the vehicle drifts from the specified location' } ] },
-    c3: { items: [
-      { img: IMG + 'case_3d_good.png', good: true,  label: '3D detections from the generated video match the control boxes' },
-      { img: IMG + 'case_3d_bad.png',  good: false, label: '3D alignment failure: the realized object deviates from the specified geometry' } ] },
-    c4: { items: [
-      { img: IMG + 'case_c4_good.png', good: true,  label: 'No spurious vehicles beyond the control condition' },
-      { img: IMG + 'case_c4_bad.png',  good: false, label: 'Hallucinated vehicles appear in the generated scene' } ] },
-    e1: { items: [
-      { img: IMG + 'case_e1_good.png', good: true,  label: 'Event progression realized: the critical vehicle persists' },
-      { img: IMG + 'case_e1_bad.png',  good: false, label: 'Critical vehicle lost during the event' } ] },
-    e2: { items: [
-      { img: IMG + 'case_e2_good.png', good: true,  label: 'Reproduced contact type matches the specified event' },
-      { img: IMG + 'case_e2_bad.png',  good: false, label: 'The generated video realizes a different contact type' } ] },
-    e3: { items: [
-      { img: IMG + 'case_e3_good.png', good: true,  label: 'Event severity follows the specified condition' },
-      { img: IMG + 'case_e3_bad.png',  good: false, label: 'Severity deviates markedly from the specified interaction' } ] },
-    u1: { items: [
-      { img: IMG + 'ads_case_good.png', good: true,  label: 'The adversarial vehicle is recognized and avoided' },
-      { img: IMG + 'ads_case_bad.png',  good: false, label: 'The adversarial vehicle is not recognized' } ],
-      note: 'Blue: ego vehicle &middot; Purple: adversarial vehicle &middot; Green: original trajectory &middot; Red: ADS-planned trajectory.' }
+    g1: { good: { title: 'Samples with high Subject Fidelity', items: set('g1', ['good_1.png', 'good_2.png', 'good_3.png']) },
+          bad: { title: 'Samples with low Subject Fidelity', items: set('g1', [
+            { img: 'bad_1.png', label: 'Low quality' }, { img: 'bad_2.png', label: 'Object not reconstructed' },
+            { img: 'bad_3.png', label: 'Scene collapse' }]) } },
+    g2: { good: { title: 'Samples with high Subject Coherence', items: set('g2', ['good_1.png', 'good_2.png', 'good_3.png']) },
+          bad: { title: 'Samples with low Subject Coherence', items: set('g2', [
+            { img: 'bad_1.png', label: 'The vehicle disappears at a certain moment' }, { img: 'bad_2.png', label: 'Inconsistent identity' },
+            { img: 'bad_3.png', label: 'Vehicle collapse' }]) } },
+    g3: { good: { title: 'Low Depth Discrepancy: temporally stable depth structure', items: set('g3', [
+            { img: 'good_front.png', label: 'Front camera' }, { img: 'good_front_left.png', label: 'Front-left camera' }]) },
+          bad: { title: 'High Depth Discrepancy: unstable depth structure', items: set('g3', [
+            { img: 'bad_front.png', label: 'Front camera' }, { img: 'bad_front_right.png', label: 'Front-right camera' }]) },
+          note: 'Estimated depth maps at three key frames.' },
+    g4: { good: { title: 'Samples with high Semantic Consistency', items: set('g4', [
+            { img: 'good_front.png', label: 'Front camera' }, { img: 'good_back.png', label: 'Back camera' }]) },
+          bad: { title: 'Samples with low Semantic Consistency', items: set('g4', [
+            { img: 'bad_front.png', label: 'Front camera' }, { img: 'bad_front_right.png', label: 'Front-right camera' }]) },
+          note: 'Panoptic segmentation masks at three key frames.' },
+    c1: { reference: { title: 'Ground-truth road layout', items: set('c1', ['reference.png']) },
+          good: { title: 'High Map Layout Alignment', items: set('c1', ['good_1.png']) },
+          bad: { title: 'Low Map Layout Alignment', items: set('c1', ['bad_1.png', 'bad_2.png']) },
+          note: 'BEV road layouts predicted from the generated videos, against the map condition at the top.' },
+    c2: { good: { title: 'High 2D Object Alignment', items: set('c2', ['good_1.png']) },
+          bad: { title: 'Low 2D Object Alignment', items: set('c2', ['bad_1.png', 'bad_2.png']) },
+          note: LEGEND.overlay },
+    c3: { good: { title: 'High 3D Object Alignment', items: set('c3', ['good_1.png']) },
+          bad: { title: 'Low 3D Object Alignment', items: set('c3', ['bad_1.png', 'bad_2.png']) },
+          note: LEGEND.overlay },
+    c4: { good: { title: 'Low Hallucination', items: set('c4', ['good_1.png']) },
+          bad: { title: 'High Hallucination', items: set('c4', ['bad_1.png']) },
+          note: LEGEND.full },
+    e1: { good: { title: 'Correct event progression', items: set('e1', ['good_1.png']) },
+          bad: { title: 'Incorrect event progression', items: set('e1', ['bad_1.png', 'bad_2.png']) },
+          note: LEGEND.bev },
+    e2: { good: { title: 'Correct event type', items: set('e2', [{ img: 'good_1.png', label: 'Ground truth SIDE → generated scene SIDE' }]) },
+          bad: { title: 'Incorrect event type', items: set('e2', [
+            { img: 'bad_1.png', label: 'Ground truth FRONT → generated scene SIDE' },
+            { img: 'bad_2.png', label: 'Ground truth FRONT → generated scene SIDE' }]) },
+          note: 'Event types extrapolated from the ground-truth and the generated BEV. ' + LEGEND.bev },
+    e3: { good: { title: 'Low Severity Deviation', items: set('e3', ['good_1.png']) },
+          bad: { title: 'High Severity Deviation', items: set('e3', ['bad_1.png', 'bad_2.png']) },
+          note: LEGEND.bev },
+    u1: { good: { title: 'Low Risk Unawareness', items: set('u1', ['good_1.png']) },
+          bad: { title: 'High Risk Unawareness', items: set('u1', ['bad_1.png', 'bad_2.png']) },
+          note: LEGEND.ads }
   };
 
   function renderExamples() {
@@ -381,18 +399,22 @@
     box.style.display = '';
     const m = viewOf(state.metric);
     document.getElementById('re-examples-title').textContent =
-      'Qualitative examples — ' + (ex.title || (m.code + ' ' + m.name));
-    let html = '';
-    ex.items.forEach(it => {
-      html += '<div class="re-case-row">' +
-        '<img src="' + it.img + '" alt="' + it.label + '" loading="lazy">' +
-        '<div class="case-label ' + (it.good ? 'good-label' : 'bad-label') + '">' +
-        '<i class="fas ' + (it.good ? 'fa-check-circle' : 'fa-times-circle') + '"></i> ' +
-        it.label + '</div></div>';
-    });
-    if (ex.note) {
-      html += '<p class="figure-caption has-text-centered" style="margin: 0.6rem auto 0;">' + ex.note + '</p>';
-    }
+      'Qualitative examples — ' + m.code + ' ' + m.name;
+    const group = (kind, g) => {
+      if (!g) return '';
+      const icon = kind === 'good' ? 'fa-check-circle' : kind === 'bad' ? 'fa-times-circle' : 'fa-map';
+      let html = '<div class="ex-group ex-' + kind + '"><div class="ex-head"><i class="fas ' + icon + '"></i> ' + g.title + '</div>';
+      g.items.forEach(it => {
+        const alt = g.title + (it.label ? ': ' + it.label : '');
+        html += '<figure class="ex-item"><button class="figure-open" type="button" data-figure-title="' + alt + '" aria-label="Enlarge: ' + alt + '">' +
+          '<img src="' + it.img + '" alt="' + alt + '" loading="lazy" decoding="async"></button>' +
+          (it.label ? '<figcaption>' + it.label + '</figcaption>' : '') + '</figure>';
+      });
+      return html + '</div>';
+    };
+    let html = (ex.note ? '<p class="figure-caption ex-note">' + ex.note + '</p>' : '') +
+      group('ref', ex.reference) + group('good', ex.good) + group('bad', ex.bad);
+    // each image is a .figure-open button, so the page's figure viewer (static/js/index.js) enlarges it
     document.getElementById('re-examples-body').innerHTML = html;
   }
 

@@ -8,200 +8,147 @@
   <meta name="description" content="All seven driving world models on the same corner case, side by side, with the adversarial vehicle's control box and its 3D detection overlaid.">
 
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico?v=2">
-  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <meta name="claude:search" content="Model comparison page for the WorldCorner benchmark: seven driving world models play the same corner case side by side, under the bird's-eye control condition they were all given. Pick a case from the list, switch between the corner case and its normal counterpart, and toggle the control box and 3D detection overlays. Warm paper background, video grid.">
+  <meta name="theme-color" content="#f5f1ea">
+  <link rel="preload" href="static/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=4">
+  <link rel="stylesheet" href="static/css/site.css?v=2">
   <script defer src="static/js/fontawesome.all.min.js"></script>
 
   <style>
-    /* Prefixed mx- (model explorer) so nothing here can ever collide with the
-       home page's cs-* case-study styles if the two are merged into index.css. */
-    :root {
-      --wc-blue: #002d5f;
-      --wc-red: #fe2307;
-      --cs-cyan: #0086b4;
-      --mx-ok: #1f8a3b;
-      --mx-bad: #d03b3b;
-      --mx-na: #9aa3ad;
-      --mx-line: #dbdbdb;
-      --mx-soft: #f5f7fa;
-    }
-    .bn { color: var(--wc-blue); font-weight: 700; }
-    .br { color: var(--wc-red); font-weight: 700; }
-    body { background: #fff; }
+    /* Model explorer (mx-*), on the shared tokens of static/css/site.css. */
+    :root { --mx-ok: #2f7d46; --mx-bad: #c8402f; --mx-na: #a39b90; }
 
-    /* ---- shared top navigation (kept identical on index.html) ---- */
-    .wc-nav {
-      position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.94);
-      backdrop-filter: blur(8px); border-bottom: 1px solid #ececec;
-    }
-    .wc-nav-inner {
-      max-width: 1400px; margin: 0 auto; padding: 0.5rem 1.4rem;
-      display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;
-    }
-    .wc-nav-brand { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; font-size: 1.02rem; }
-    .wc-nav-brand img { height: 26px; width: auto; }
-    .wc-nav-tabs { display: flex; gap: 0.35rem; }
-    .wc-tab {
-      padding: 0.36rem 0.95rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600;
-      color: #5a5a5a; text-decoration: none; transition: background 0.15s, color 0.15s;
-    }
-    .wc-tab:hover { background: #f2f5f9; color: var(--wc-blue); }
-    .wc-tab.is-active { background: var(--wc-blue); color: #fff; }
-    .wc-nav-note { flex: 1; text-align: right; font-size: 0.8rem; color: #9a9a9a; }
-    @media (max-width: 760px) { .wc-nav-note { display: none; } }
+    .mx-top { max-width: 1400px; margin: 0 auto; padding: 28px 28px 0; display: flex; align-items: center; gap: 14px 22px; flex-wrap: wrap; }
+    .mx-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; }
+    .mx-brand img { width: 34px; height: auto; }
+    .mx-back { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .mx-back:hover { color: var(--fg); }
+    .mx-head { max-width: 1400px; margin: 0 auto; padding: 26px 28px 0; }
+    .mx-head .h2 { margin-bottom: 6px; }
 
-    .mx-shell { max-width: 1400px; margin: 0 auto; padding: 1.2rem 1.4rem 3rem; display: flex; gap: 1.3rem; align-items: flex-start; }
+    .mx-shell { max-width: 1400px; margin: 0 auto; padding: 22px 28px 56px; display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 36px; align-items: start; }
 
-    /* ---- left rail ---- */
-    .mx-rail { flex: 0 0 268px; position: sticky; top: 4rem; max-height: calc(100vh - 5rem); overflow-y: auto; }
+    /* ---- case list, in the place of the section list ---- */
+    .mx-rail { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; display: grid; gap: 4px; }
     .mx-item {
-      display: block; width: 100%; text-align: left; cursor: pointer;
-      border: 1px solid var(--mx-line); background: #fff; border-radius: 8px;
-      padding: 0.45rem 0.6rem; margin-bottom: 0.32rem; font-size: 0.85rem; color: #4a4a4a;
-      transition: border-color 0.15s, background 0.15s;
+      display: block; width: 100%; text-align: left; border: 0; background: none;
+      border-radius: var(--r); padding: 7px 12px; font-size: 14px; font-weight: 600; color: var(--muted);
+      transition: background-color 0.15s, color 0.15s;
     }
-    .mx-item:hover { border-color: var(--wc-blue); }
-    .mx-item.is-active { background: var(--wc-blue); border-color: var(--wc-blue); color: #fff; }
-    .mx-item .sub { display: block; font-size: 0.72rem; opacity: 0.75; margin-top: 0.1rem; }
+    .mx-item:hover { color: var(--fg); background: var(--tint); }
+    .mx-item.is-active { background: var(--fg); color: var(--bg); }
+    .mx-item .sub { display: block; font-size: 12px; font-weight: 500; opacity: 0.8; margin-top: 1px; }
 
     /* ---- main ---- */
-    .mx-main { flex: 1; min-width: 0; }
-    .mx-title-row { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
-    .mx-title { font-size: 1.5rem; font-weight: 700; color: #363636; }
-    .mx-chip {
-      border: 1px solid var(--mx-line); border-radius: 999px; padding: 0.12rem 0.65rem;
-      font-size: 0.76rem; color: #6a6a6a; background: #fff;
-    }
+    .mx-main { min-width: 0; }
+    .mx-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+    .mx-title { font-size: 20px; font-weight: 700; margin-right: 4px; }
+    .mx-chip { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 8px; background: var(--panel); color: var(--muted); font-size: 12.5px; font-weight: 600; }
 
-    .mx-controls { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; margin: 0.8rem 0 1rem; }
-    .mx-seg { display: inline-flex; border: 1px solid var(--mx-line); border-radius: 8px; overflow: hidden; }
+    .mx-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 12px 0 18px; }
+    .mx-seg { display: inline-flex; gap: 3px; padding: 4px; border-radius: calc(var(--r) + 4px); background: var(--panel); }
     .mx-seg button {
-      border: none; background: #fff; color: #4a4a4a; padding: 0.36rem 0.85rem;
-      font-size: 0.85rem; cursor: pointer; border-right: 1px solid var(--mx-line);
+      border: 0; background: none; color: var(--muted); border-radius: var(--r);
+      padding: 3px 13px; line-height: 22px; font-size: 13px; font-weight: 600;
+      transition: color 0.2s, background-color 0.2s;
     }
-    .mx-seg button:last-child { border-right: none; }
-    .mx-seg button.is-active { background: #363636; color: #fff; }
+    .mx-seg button:hover { color: var(--fg); }
+    .mx-seg button.is-active { background: var(--fg); color: var(--bg); }
+    .mx-seg button:disabled { cursor: default; }
     .mx-controls select {
-      border: 1px solid var(--mx-line); border-radius: 8px; padding: 0.3rem 0.5rem;
-      font-size: 0.85rem; background: #fff; color: #4a4a4a;
+      border: 0; border-radius: 8px; padding: 4px 8px; font: inherit; font-size: 13px; font-weight: 600;
+      background: var(--panel); color: var(--fg);
     }
-    .mx-hint { font-size: 0.8rem; color: #8a8a8a; }
-    .mx-btn {
-      border: 1px solid var(--mx-line); border-radius: 8px; background: #fff; color: #4a4a4a;
-      padding: 0.36rem 0.85rem; font-size: 0.85rem; cursor: pointer;
-    }
-    .mx-btn:hover { background: var(--mx-soft); }
+    .mx-hint { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .mx-btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; border: 0; border-radius: var(--r); background: var(--fg); color: var(--bg); padding: 0 14px; font-size: 13px; font-weight: 600; }
+    .mx-btn:hover { background: #35312c; }
 
-    /* align-items:start so a tile that happens to be taller (an expanded key-frame
-       panel, say) never stretches the rest of its row into blank space. */
-    .mx-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; align-items: start; }
-    @media (max-width: 1200px) { .mx-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 900px) {
-      .mx-grid { grid-template-columns: repeat(2, 1fr); }
-      .mx-shell { flex-direction: column; }
-      .mx-rail { position: static; flex: 1 1 auto; width: 100%; max-height: none; }
-    }
+    /* align-items:start so a taller tile never stretches the rest of its row into blank space */
+    .mx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    @media (max-width: 1200px) { .mx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-    .mx-tile {
-      border: 1px solid var(--mx-line); border-radius: 10px; background: #fff; overflow: hidden;
-      display: flex; flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .mx-tile:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.12); }
-    .mx-tile.is-bev { border-color: #c9d8e6; }
+    .mx-tile { border-radius: var(--r); background: var(--panel); overflow: hidden; display: flex; flex-direction: column; }
+    .mx-tile.is-bev { background: var(--stage-bg); color: #e8e6e1; }
 
-    /* The control condition leads instead of trailing the grid: it is the one
-       thing all seven models were handed, so the row below reads as seven
-       attempts at it.  Square, because the manoeuvre can run in any direction. */
-    .mx-hero { display: flex; gap: 1rem; align-items: stretch; margin-bottom: 1.1rem; }
-    .mx-hero .mx-tile { flex: 0 0 auto; width: 320px; }
+    /* The control condition leads the grid: it is the one thing all seven models were handed. */
+    .mx-hero { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 22px; align-items: center; margin-bottom: 22px; }
     .mx-hero .mx-tile video { aspect-ratio: 1/1; }
-    .mx-hero-text {
-      flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.55rem;
-      border: 1px solid var(--mx-line); border-radius: 10px; background: var(--mx-soft);
-      padding: 1rem 1.3rem;
-    }
-    .mx-hero-text h2 { font-size: 1.02rem; font-weight: 700; color: #363636; }
-    .mx-hero-text p { font-size: 0.84rem; color: #6a6a6a; max-width: 62ch; }
-    @media (max-width: 900px) {
-      .mx-hero { flex-direction: column; }
-      .mx-hero .mx-tile { width: 100%; max-width: 420px; }
-    }
-    .mx-cap { display: flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.6rem; border-bottom: 1px solid #efefef; font-size: 0.82rem; }
-    .mx-cap .name { font-weight: 700; color: #363636; }
+    .mx-hero-text { display: grid; gap: 8px; }
+    .mx-hero-text h2 { font-size: 18px; font-weight: 700; }
+    .mx-hero-text p { font-size: 14.5px; color: var(--muted); max-width: 62ch; line-height: 1.6; }
+    .mx-hero-text b { color: var(--fg); }
+    .mx-cap { display: flex; align-items: center; gap: 6px; padding: 7px 11px; font-size: 13px; }
+    .mx-cap .name { font-weight: 700; }
     .mx-cap .sp { flex: 1; }
-    .mx-cap .meta { color: #9a9a9a; font-size: 0.72rem; }
-    .mx-kfbtn { border: none; background: none; color: var(--cs-cyan); cursor: pointer; font-size: 0.74rem; padding: 0; text-decoration: underline dotted; }
-    /* Every tile in the grid is a 16:9 camera clip, so a row is never stretched
-       past its videos.  The square BEV lives in .mx-hero, outside the grid. */
+    .mx-cap .meta { color: var(--muted); font-size: 12px; }
+    .mx-tile.is-bev .mx-cap .meta, .mx-tile.is-bev .mx-foot { color: #9a958c; }
+    .mx-kfbtn { border: 0; background: none; color: var(--muted); font-size: 12px; font-weight: 600; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+    .mx-kfbtn:hover { color: var(--fg); }
     .mx-tile video { width: 100%; display: block; background: #000; aspect-ratio: 16/9; object-fit: cover; }
-    .mx-tile.is-bev video { background: #14161a; }
-    .mx-foot { display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.6rem; border-top: 1px solid #efefef; font-size: 0.76rem; color: #7a7a7a; }
-    .mx-marks { letter-spacing: 2px; font-size: 0.95rem; }
+    .mx-tile.is-bev video { background: var(--stage-bg); }
+    .mx-foot { display: flex; align-items: center; gap: 8px; padding: 5px 11px 7px; font-size: 12px; color: var(--muted); min-height: 8px; }
+    .mx-foot:empty { padding: 0; min-height: 0; }
+    .mx-marks { letter-spacing: 2px; font-size: 15px; }
     .mx-ok { color: var(--mx-ok); } .mx-miss { color: var(--mx-bad); } .mx-nascore { color: var(--mx-na); }
-    /* Key frames open full-screen: inside a tile they were about 95 px wide,
-       which is too small to judge a box against a vehicle. */
+
+    /* Key frames open full-screen: inside a tile they were too small to judge a box against a vehicle. */
     .mx-lb {
       position: fixed; inset: 0; z-index: 60; background: rgba(18, 20, 24, 0.94);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem;
-      padding: 3.4rem 1.2rem 1.2rem;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      padding: 54px 20px 20px;
     }
     .mx-lb[hidden] { display: none; }
-    .mx-lb-bar {
-      position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center;
-      gap: 0.8rem; padding: 0.75rem 1.1rem; color: #e6e6e6; font-size: 0.9rem;
-    }
-    .mx-lb-bar .sub { color: #9aa0a8; font-size: 0.8rem; }
-    .mx-lb-x { background: none; border: none; color: #e6e6e6; font-size: 1.15rem; cursor: pointer; line-height: 1; }
+    .mx-lb-bar { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 12px; padding: 12px 18px; color: #e6e6e6; font-size: 14px; font-weight: 600; }
+    .mx-lb-bar .sub { color: #9aa0a8; font-size: 13px; font-weight: 500; }
+    .mx-lb-x { background: none; border: none; color: #e6e6e6; font-size: 18px; line-height: 1; }
     .mx-lb-x:hover { color: #fff; }
-    .mx-lb-img { max-width: min(96vw, 1400px); max-height: 74vh; display: block; border-radius: 8px; background: #000; }
-    .mx-lb-nav {
-      position: absolute; top: 50%; transform: translateY(-50%); border: none; cursor: pointer;
-      background: rgba(255, 255, 255, 0.12); color: #fff; width: 46px; height: 68px;
-      border-radius: 8px; font-size: 1.1rem;
-    }
+    .mx-lb-img { max-width: min(96vw, 1400px); max-height: 74vh; display: block; border-radius: var(--r); background: #000; }
+    .mx-lb-nav { position: absolute; top: 50%; transform: translateY(-50%); border: none; background: rgba(255, 255, 255, 0.12); color: #fff; width: 46px; height: 68px; border-radius: var(--r); font-size: 17px; }
     .mx-lb-nav:hover { background: rgba(255, 255, 255, 0.22); }
-    .mx-lb-nav.prev { left: 1.1rem; } .mx-lb-nav.next { right: 1.1rem; }
-    .mx-lb-strip { display: flex; gap: 0.5rem; }
-    .mx-lb-strip img {
-      width: 128px; display: block; border-radius: 4px; background: #000; cursor: pointer;
-      opacity: 0.45; border: 2px solid transparent; transition: opacity 0.15s;
-    }
+    .mx-lb-nav.prev { left: 18px; } .mx-lb-nav.next { right: 18px; }
+    .mx-lb-strip { display: flex; gap: 8px; }
+    .mx-lb-strip img { width: 128px; display: block; border-radius: 6px; background: #000; cursor: pointer; opacity: 0.45; outline: 2px solid transparent; outline-offset: 2px; transition: opacity 0.15s; }
     .mx-lb-strip img:hover { opacity: 0.8; }
-    .mx-lb-strip img.is-active { opacity: 1; border-color: var(--wc-blue); }
-    @media (max-width: 700px) { .mx-lb-nav { display: none; } .mx-lb-strip img { width: 84px; } }
+    .mx-lb-strip img.is-active { opacity: 1; outline-color: #fff; }
 
     .mx-det-only { display: none; }
     body.show-detection .mx-det-only { display: inline; }
     body.show-detection .mx-legend .mx-det-only { display: inline-flex; align-items: center; }
-    .mx-legend { display: flex; gap: 1.1rem; flex-wrap: wrap; margin-top: 1rem; font-size: 0.8rem; color: #6a6a6a; }
-    .mx-swatch { display: inline-block; width: 22px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 0.3rem; }
-    #mx-error { display: none; border: 1px solid #f0c0c0; background: #fff6f6; color: #a03030; border-radius: 8px; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.85rem; white-space: pre-wrap; }
+    .mx-legend { display: flex; gap: 8px 20px; flex-wrap: wrap; margin-top: 16px; font-size: 13px; color: var(--muted); }
+    .mx-swatch { display: inline-block; width: 22px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+    #mx-error { display: none; background: #f6e1da; color: #8a3020; border-radius: var(--r); padding: 12px 16px; margin: 0 0 16px; font-size: 13.5px; white-space: pre-wrap; }
+
+    @media (max-width: 900px) {
+      .mx-top, .mx-head { padding-left: 16px; padding-right: 16px; }
+      .mx-shell { grid-template-columns: minmax(0, 1fr); padding: 18px 16px 48px; gap: 18px; }
+      .mx-rail { position: static; max-height: none; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+      .mx-item { flex: none; width: auto; background: var(--panel); }
+      .mx-hero { grid-template-columns: minmax(0, 1fr); }
+      .mx-hero .mx-tile { max-width: 420px; }
+      .mx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) { .mx-lb-nav { display: none; } .mx-lb-strip img { width: 84px; } }
   </style>
 </head>
 <body>
 
-<nav class="wc-nav">
-  <div class="wc-nav-inner">
-    <a class="wc-nav-brand" href="index.html">
-      <img src="static/images/logo_icon.png" alt="" onerror="this.style.display='none'">
-      <span><span class="bn">World</span><span class="br">Corner</span></span>
-    </a>
-    <div class="wc-nav-tabs">
-      <a class="wc-tab" href="index.html">Overview</a>
-      <a class="wc-tab is-active" href="cases.html">Model Comparison</a>
-    </div>
-    <span class="wc-nav-note">All seven models on one corner case, played end-aligned</span>
-  </div>
-</nav>
+<header class="mx-top">
+  <a class="mx-brand" href="index.html"><img src="static/images/logo_icon.png" alt="" onerror="this.style.display='none'"><span><span class="bn">World</span><span class="br">Corner</span></span></a>
+  <a class="mx-back" href="index.html"><i class="fas fa-arrow-left"></i>&nbsp; Back to the project page</a>
+</header>
+<div class="mx-head">
+  <p class="kicker">Model comparison</p>
+  <h1 class="h2">Seven world models, one corner case</h1>
+  <p class="muted sl">Every model renders the same control condition; the clips play end-aligned so the critical moment lines up across the grid.</p>
+</div>
 
 <div class="mx-shell">
   <aside class="mx-rail" id="mx-rail"></aside>
   <main class="mx-main">
     <div id="mx-error"></div>
     <div class="mx-title-row">
-      <span class="mx-title" id="mx-title">—</span>
+      <h2 class="mx-title" id="mx-title">—</h2>
       <span class="mx-chip" id="mx-camera"></span>
       <span class="mx-chip" id="mx-missed"></span>
     </div>
